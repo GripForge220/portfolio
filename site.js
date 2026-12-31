@@ -56,25 +56,24 @@
     box.querySelector('input').addEventListener('input', e => { img.src = 'images/' + frames[e.target.value]; });
   });
 
-  // Resume: the button saves the original PDF. If this viewer can't save files, the button goes away.
-  $('cv').src = 'images/' + RESUME.picture;
-  const get = $('getcv'), note = $('cvnote');
-  let file = null;
-  const hideGet = () => { get.hidden = true; };
+  // Resume: the link at the top saves the PDF. If this viewer can't save files, the link goes away.
+  const cv = $('getcv');
+  cv.href = RESUME.file;
+  cv.download = RESUME.savedAs;
   if (window.claude?.use) {
+    let saver = null, file = null;
+    cv.addEventListener('click', async e => {
+      e.preventDefault();
+      if (!saver) return;
+      try { await saver.save({ filename: RESUME.savedAs, data: file }); }
+      catch (err) { if (err.code !== 'declined' && err.code !== 'rate_limited') cv.hidden = true; }
+    });
     window.claude.use('downloads').then(async d => {
-      if (!d) return hideGet();
+      if (!d) { cv.hidden = true; return; }
       file = await (await fetch(RESUME.file)).blob();
-      get.addEventListener('click', async () => {
-        try { await d.save({ filename: RESUME.savedAs, data: file }); note.textContent = 'Saved.'; }
-        catch (e) {
-          if (e.code === 'declined') return;
-          if (e.code === 'rate_limited') note.textContent = 'Wait a moment, then try again.';
-          else { note.textContent = "This viewer can't save files. The full resume is below."; hideGet(); }
-        }
-      });
-    }).catch(hideGet);
-  } else get.addEventListener('click', () => { const a = document.createElement('a'); a.href = RESUME.file; a.download = RESUME.savedAs; a.click(); });
+      saver = d;
+    }).catch(() => { cv.hidden = true; });
+  }
 
   $('portrait').innerHTML = shot(SITE.photo);
   $('about').innerHTML = SITE.about.map(p => `<p>${esc(p)}</p>`).join('');

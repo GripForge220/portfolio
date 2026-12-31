@@ -296,6 +296,5 @@ const PROJECTS = [
   }
 ];
 
-/* The Resume tab shows a picture of the PDF and a button to download the real file.
-   When the resume changes, replace both files. */
-const RESUME = { file: "David-Ried-Resume.pdf", picture: "resume.png", savedAs: "David Ried Resume.pdf" };
+/* Resume at the top of the page downloads this PDF. */
+const RESUME = { file: "David-Ried-Resume.pdf", savedAs: "David Ried Resume.pdf" };
