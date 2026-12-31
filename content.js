@@ -15,8 +15,7 @@ const SITE = {
   photo: { date: "Oct 2, 2025", img: "me-board.jpg", text: "Me with the board" },
   // Each line in quotes is one paragraph.
   about: [
-    "I study Mechanical Engineering at the University of Michigan, class of 2030. I'm on the solar car team there.",
-    "I have over 150 hours on CNC machines and over 170 hours of welding. Most of my projects start as a CAD model and go through a few 3D printed versions before I cut the real part."
+    "I study Mechanical Engineering at the University of Michigan, class of 2030. I love to design and build functional parts and products, and am actively looking for internships. If you think you can see me on your team, please reach out and I'd love to chat!"
   ]
 };
 
@@ -54,7 +53,7 @@ const PARTS = [
   },
   {
     id: "baseplate", name: "Baseplate",
-    text: "Your boot stands on this plate. The first version was a 3D printed truss. I redesigned it with an adjustable toe and a center latch, then cut it from aluminum. I used topology optimization to decide where the metal goes. The latest version has carbon fiber in the pockets.",
+    text: "This is the binding your boot clips into. The prototype was 3D printed, and the final version was machined from 6061 aluminum plate. My original idea was for the binding to act as the ski boot too, so you wouldn't need to step into ski bindings. After a lot of thought I chose a simpler design where you switch to ski boots for ski mode.",
     steps: [
       { date: "Jun 12, 2025", img: "plate-print.jpg", text: "First idea, 3D printed" },
       { date: "Jul 7, 2025", img: "plate-print2.jpg", text: "Redesign with a sliding toe" },
@@ -127,7 +126,7 @@ const TESTED = {
 /* Parts that broke, didn't fit or got replaced */
 const REJECTS = {
   title: "Many, many fails",
-  text: "These are prototypes and mistakes from about seven months of work.",
+  text: "These are a few of the prototypes and mistakes from about seven months of work.",
   shots: [
     { date: "Jan 5, 2026", img: "fail-prints.jpg", text: "A table of printed prototypes" },
         { date: "Dec 30, 2025", img: "metal-parts.jpg", text: "Every aluminum part so far" },
