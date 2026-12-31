@@ -22,8 +22,7 @@ const SITE = {
 
 /* The layup timelapse. "at" is the minute of the real recording when each layer starts. */
 const LAYUP = {
-  title: "54 minutes, six layers",
-  text: "I filmed the whole layup from above on September 30, 2025. This plays about 100 times faster. Resin starts to set once it's mixed, so I had every layer cut and ready before the first one went down.",
+  text: "This is the entire layup process for the splitboard. It took around an hour and overall went pretty smoothly. It doesn't show in the video, but there was a small leak in the vacuum bag that I was never able to find, so I resorted to regular clamps. The pressure along the board was slightly uneven, but it still turned out decent.",
   video: "layup.mp4", small: "layup-small.mp4", poster: "layup.jpg",
   layers: [
     { name: "Base", at: 0, img: "layer-base.webp", text: "Black PTEX sheet, coated in resin" },
@@ -54,7 +53,7 @@ const PARTS = [
   },
   {
     id: "baseplate", name: "Baseplate",
-    text: "This is the binding your boot clips into. The prototype was 3D printed, and the final version was machined from 6061 aluminum plate. My original idea was for the binding to act as the ski boot too, so you wouldn't need to step into ski bindings. After a lot of thought I chose a simpler design where you switch to ski boots for ski mode.",
+    text: "This is the binding your boot clips into. The prototype was 3D printed, and the final version was machined from 6061 aluminum plate. My original idea was for the binding to act as the ski boot too, so you wouldn't need to step into ski bindings. After a lot of thought I opted for a simpler design where you switch to ski boots for ski mode.",
     steps: [
       { date: "Jun 12, 2025", img: "plate-print.jpg", text: "First idea, 3D printed" },
       { date: "Jul 7, 2025", img: "plate-print2.jpg", text: "Redesign with a sliding toe" },
@@ -65,7 +64,7 @@ const PARTS = [
   },
   {
     id: "interface", name: "Interface",
-    text: "This hardware connects the binding to the board. It crosses both split lines, so it also holds the parts together when the board is a snowboard. I ran a stress analysis on the bridge before I cut any metal.",
+    text: "This hardware connects the binding to the board. It crosses both split lines, so it also holds the parts together when the board is in snowboard mode. Several FEA models were run to make sure that the connecting pieces would be able to support the load.",
     steps: [
       { date: "Jun 22, 2025", img: "slot-plate.jpg", text: "Slotted mounting plate" },
       { date: "Jun 28, 2025", img: "bracket-cad.jpg", text: "Bridge across the split lines" },
@@ -76,7 +75,7 @@ const PARTS = [
   },
   {
     id: "highback", name: "Highback",
-    text: "This carbon fiber shell supports the back of the boot. I printed the mold, then practiced on flat panels and a phone case. For the real part I laid dry carbon over the mold and pulled resin through it under vacuum. I checked the layup with a composites analysis.",
+    text: "This is the carbon layup of the highback, the part that supports the back of the snowboard boot. I decided to go with a resin infusion process so I could retain as much strength from the carbon fiber as possible, whilst maintaining a very low weight (just 80 g for that part).",
     steps: [
       { date: "Jun 12, 2025", img: "highback-cad.jpg", text: "Model of the shell and plate" },
       { date: "Oct 19, 2025", img: "mold.jpg", text: "3D printed mold" },
@@ -112,7 +111,7 @@ const BINDING = {
 
 /* Finite element analysis only */
 const TESTED = {
-  title: "Checked in software",
+  title: "Validated with FEA",
   text: "I ran these in Ansys. The first two show stress in the aluminum baseplate, once in snowboard mode and once in ski mode. The other two are the carbon fiber highback: the failure plot, then the fiber direction.",
   shots: [
     { date: "Dec 20, 2025", img: "sim-plate.jpg", video: "sim-plate.mp4", text: "Stress in the baseplate, snowboard mode" },
