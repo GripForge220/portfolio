@@ -64,7 +64,7 @@ const PARTS = [
   },
   {
     id: "interface", name: "Interface",
-    text: "This hardware connects the binding to the board. It crosses both split lines, so it also holds the parts together when the board is in snowboard mode. Several FEA models were run to make sure that the connecting pieces would be able to support the load.",
+    text: "This hardware connects the binding to the board. It also crosses both split lines, so it holds the parts together when the board is in snowboard mode. Several FEA models were run to make sure that the connecting pieces would be able to support the load.",
     steps: [
       { date: "Jun 22, 2025", img: "slot-plate.jpg", text: "Slotted mounting plate" },
       { date: "Jun 28, 2025", img: "bracket-cad.jpg", text: "Bridge across the split lines" },
@@ -75,7 +75,7 @@ const PARTS = [
   },
   {
     id: "highback", name: "Highback",
-    text: "This is the carbon layup of the highback, the part that supports the back of the snowboard boot. I decided to go with a resin infusion process so I could retain as much strength from the carbon fiber as possible, whilst maintaining a very low weight (just 80 g for that part).",
+    text: "This is the carbon layup of the highback, the part that supports the back of the snowboard boot. I decided to go with a resin infusion process so I could retain as much strength from the carbon fiber as possible, whilst maintaining a very low weight (just 80g for that part).",
     steps: [
       { date: "Jun 12, 2025", img: "highback-cad.jpg", text: "Model of the shell and plate" },
       { date: "Oct 19, 2025", img: "mold.jpg", text: "3D printed mold" },
@@ -288,12 +288,12 @@ const PROJECTS = [
     ]
   },
   {
-    id: "miscellaneous", name: "Miscellaneous", when: "2025", line: "A steel rail, a cutting board and a bowling pin",
+    id: "miscellaneous", name: "Miscellaneous", when: "2025", line: "A skate rail, a cutting board and a bowling pin",
     cover: "cutting-board.jpg",
     text: ["I made these between bigger projects, mostly to practice with a tool or as a gift."],
-    main: { date: "Dec 4, 2025", img: "rail.jpg", text: "Steel rail" },
-    grid: "square",
+    grid: "even",
     shots: [
+      { date: "Dec 4, 2025", img: "rail.jpg", text: "Steel skate rail" },
       { date: "Mar 8, 2025", img: "cutting-board.jpg", text: "End grain cutting board" },
       { date: "Dec 17, 2025", img: "pin.jpg", text: "Bowling pin" }
     ]

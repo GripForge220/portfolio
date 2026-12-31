@@ -188,6 +188,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .row.tall,.row.square{max-width:860px}
 .row.tall .shot button{aspect-ratio:4/5}
 .row.square .shot button{aspect-ratio:1}
+.row.even .shot button{aspect-ratio:4/3}
 .row.tall img,.row.square img{object-fit:cover}
 .spin+div>.main{margin-top:clamp(32px,4vw,56px)}
 @media(max-width:620px){.row.film,.row.square{grid-template-columns:minmax(0,1fr)}.row.tall{grid-template-columns:repeat(2,minmax(0,1fr))}}
