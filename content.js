@@ -90,11 +90,9 @@ const PARTS = [
 const MACHINING = {
   title: "Lots of machining",
   text: "I cut every metal part on a CNC machine from solid plate.",
-  feature: [
-    { date: "Sep 21, 2025", img: "me-cnc.jpg", text: "Troubleshooting an air leak in the CNC machine" },
-    { date: "Dec 26, 2025", img: "sim-cam.jpg", video: "sim-cam.mp4", text: "CAM simulation" }
-  ],
+  // The first clip is the big one.
   clips: [
+    { date: "Dec 26, 2025", img: "sim-cam.jpg", video: "sim-cam.mp4", text: "CAM simulation" },
     { date: "Oct 4, 2025", img: "mill-slot.jpg", video: "mill-slot.mp4", text: "Stepping down into a slot" },
     { date: "Dec 14, 2025", img: "mill-pocket.jpg", video: "mill-pocket.mp4", text: "Outlining a small part" },
     { date: "Nov 16, 2025", img: "mill-hole.jpg", video: "mill-hole.mp4", text: "Opening up a round pocket" },
@@ -127,7 +125,8 @@ const TESTED = {
 /* Parts that broke, didn't fit or got replaced */
 const REJECTS = {
   title: "Many, many fails",
-  text: "These are a few of the prototypes and mistakes from about seven months of work.",
+  text: "These are a few of the prototypes and mistakes from about seven months of work. I even had to troubleshoot the CNC machine when it broke down.",
+  feature: { date: "Sep 21, 2025", img: "me-cnc.jpg", text: "Troubleshooting an air leak in the CNC machine" },
   shots: [
     { date: "Jan 5, 2026", img: "fail-prints.jpg", text: "A table of printed prototypes" },
         { date: "Dec 30, 2025", img: "metal-parts.jpg", text: "Every aluminum part so far" },
@@ -138,7 +137,7 @@ const REJECTS = {
 
 const PROGRESS = {
   title: "Work in progress",
-  text: "In December 2025 I was printing a new mold and cutting links from a carbon panel. I was also partway through another plate.",
+  text: "",
   shots: [
     { date: "Dec 13, 2025", img: "wip-mold.jpg", text: "Printing a new mold" },
     { date: "Dec 16, 2025", img: "wip-carbon.jpg", text: "Cutting links from a carbon panel" },

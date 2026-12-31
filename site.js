@@ -17,15 +17,15 @@
       <div class="about"><h3><span>${i + 1}</span>${esc(p.name)}</h3><p>${esc(p.text)}</p></div>
       <div class="steps">${p.steps.map(s => shot(s)).join('')}</div>${shot(p.result, 'result')}</article>`).join('');
 
-  const row = (id, d, list, cls) => document.querySelector(`#${id} .wrap`).innerHTML = `<div class="lead"><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p></div>
+  const row = (id, d, list, cls) => document.querySelector(`#${id} .wrap`).innerHTML = `<div class="lead"><h2>${esc(d.title)}</h2>${d.text ? `<p>${esc(d.text)}</p>` : ''}</div>
       <div class="${cls}">${list.map(s => shot(s)).join('')}</div>`;
   row('binding', BINDING, BINDING.shots, 'row three');
   row('tested', TESTED, TESTED.shots, 'row four');
   row('rejects', REJECTS, REJECTS.shots, 'row four');
-  row('machining', MACHINING, MACHINING.clips, 'row four');
+  row('machining', MACHINING, MACHINING.clips, 'row bigfirst');
   row('progress', PROGRESS, PROGRESS.shots, 'row three');
 
-  document.querySelector('#machining .row').insertAdjacentHTML('afterend', `<div class="feature">${MACHINING.feature.map(s => shot(s)).join('')}</div>`);
+  document.querySelector('#rejects .row').insertAdjacentHTML('afterend', shot(REJECTS.feature, 'feature'));
 
   $('tiles').innerHTML = PROJECTS.map(p => `<a class="tile" href="#${esc(p.id)}">${p.cover
       ? `<img src="images/${esc(p.cover)}" alt="" ${p.fit ? 'class="fit"' : ''} loading="lazy">`
