@@ -25,25 +25,26 @@
   row('machining', MACHINING, MACHINING.clips, 'row four');
   row('progress', PROGRESS, PROGRESS.shots, 'row three');
 
-  document.querySelector('#machining .row').insertAdjacentHTML('afterend', shot(MACHINING.feature, 'feature'));
+  document.querySelector('#machining .row').insertAdjacentHTML('afterend', `<div class="feature">${MACHINING.feature.map(s => shot(s)).join('')}</div>`);
 
   $('tiles').innerHTML = PROJECTS.map(p => `<a class="tile" href="#${esc(p.id)}">${p.cover
       ? `<img src="images/${esc(p.cover)}" alt="" ${p.fit ? 'class="fit"' : ''} loading="lazy">`
       : `<span class="blank">${esc(p.tile || p.line)}</span>`}<h2>${esc(p.name)}</h2><p>${esc(p.line)}</p></a>`).join('');
 
-  const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
+  const out = (url, text) => `<a href="${esc(url)}" ${url[0] === '#' ? '' : 'target="_blank" rel="noopener"'}>${esc(text)}</a>`;
   $('projectpages').innerHTML = PROJECTS.map((p, i) => {
     const next = PROJECTS[(i + 1) % PROJECTS.length];
     return `<div class="page project" id="${esc(p.id)}" data-under="projects" hidden>
       <header class="wrap"><p class="back"><a href="#projects">All projects</a></p>
         <div class="top"><div><h1>${esc(p.name)}</h1>${p.when ? `<time>${esc(p.when)}</time>` : ''}</div>
-          <div>${p.text.map(t => `<p>${esc(t)}</p>`).join('')}<p>${(p.links || []).map(l => out(l.url, l.text)).join(' ')}</p></div></div></header>
+          <div>${p.text.map(t => `<p>${esc(t)}</p>`).join('')}<p class="more">${[...(p.links || []), ...(p.jump ? p.groups.map(g => ({ url: '#' + g.id, text: g.title })) : [])].map(l => out(l.url, l.text)).join(' ')}</p></div></div></header>
       <section><div class="wrap">
         ${p.figures ? `<dl class="figures">${p.figures.map(([n, t]) => `<div><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}
         ${p.spin ? `<div class="spin"><img src="images/${esc(p.spin[p.spin.length >> 1])}" alt="Render of the ${esc(p.name)}"><label><span>Turn it</span><input type="range" min="0" max="${p.spin.length - 1}" value="${p.spin.length >> 1}" aria-label="Turn the model"></label></div>` : ''}
-        <div ${p.side ? 'class="side"' : ''}>${p.main ? shot(p.main, 'main') : ''}
+        <div>${p.main ? shot(p.main, 'main') : ''}
         ${p.shots ? `<div class="row n${p.shots.length} ${p.grid || ''}">${p.shots.map(s => shot(s)).join('')}</div>` : ''}</div>
-        ${(p.groups || []).map(g => `<div class="group"><h2>${esc(g.title)}</h2>${g.text ? `<p>${esc(g.text)}</p>` : ''}<div class="row n${g.shots.length > 4 ? 3 : g.shots.length} ${g.grid || ''}">${g.shots.map(s => shot(s)).join('')}</div></div>`).join('')}
+        ${(p.groups || []).map(g => `<div class="group" ${g.id ? `id="${esc(g.id)}"` : ''}><h2>${esc(g.title)}</h2>${g.text ? `<p>${esc(g.text)}</p>` : ''}${(g.rows || [g]).map(r => `<div class="row n${r.shots.length > 4 ? 3 : r.shots.length} ${r.grid || ''}">${r.shots.map(s => shot(s)).join('')}</div>`).join('')}</div>`).join('')}
+        ${p.sponsor ? `<aside class="sponsor" id="sponsor"><h2>${esc(p.sponsor.title)}</h2><p>${esc(p.sponsor.text)}</p><a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(p.sponsor.subject)}">${esc(p.sponsor.button)}</a></aside>` : ''}
         ${!p.cover ? `<a class="blank wide" href="${esc(p.links[0].url)}" target="_blank" rel="noopener">${esc(p.links[0].text)}</a>` : ''}
         <p class="next">Next: <a href="#${esc(next.id)}">${esc(next.name)}</a></p>
       </div></section></div>`;

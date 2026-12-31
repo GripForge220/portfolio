@@ -108,10 +108,11 @@ section{padding-block:clamp(56px,8vw,112px)}
 .shot button:focus-visible::after{opacity:0}
 
 /* a wide photo under a row of clips */
-.feature{margin-top:clamp(24px,3vw,40px)}
-.feature button{aspect-ratio:21/9}
+.feature{display:grid;grid-template-columns:minmax(0,190fr) minmax(0,119fr);gap:18px clamp(12px,1.6vw,24px);margin-top:clamp(24px,3vw,40px)}
+.feature button{flex:none;aspect-ratio:190/100}
+.feature .shot+.shot button{aspect-ratio:119/100}
 .feature img{object-position:50% 38%}
-@media(max-width:620px){.feature button{aspect-ratio:4/3}}
+@media(max-width:620px){.feature{grid-template-columns:minmax(0,1fr)}.feature button{aspect-ratio:4/3}}
 
 /* other projects: tiles, then a page each */
 .tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(16px,2vw,28px)}
@@ -158,17 +159,18 @@ section{padding-block:clamp(56px,8vw,112px)}
 .spin input::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:var(--red);border:0}
 .next{margin-top:clamp(32px,4vw,56px);font-size:21px;font-weight:600}
 
-.side{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px clamp(18px,3vw,44px);align-items:end}
-.side .main button{aspect-ratio:auto;max-height:none}
-.side .main button>*{height:auto}
-.side .row{margin:0}
-@media(max-width:860px){.side{grid-template-columns:minmax(0,1fr)}}
 .wide{aspect-ratio:3;text-decoration:none;font-size:clamp(30px,5vw,68px);padding:clamp(20px,3vw,40px)}
 .wide:hover{background:var(--ink);color:#fff}
 
 /* extra rows on a project page, each with a heading */
 .group{margin-top:clamp(44px,6vw,84px)}
-.group>p{color:var(--mute);margin-top:6px}
+.group>p{color:var(--mute);margin-top:6px;max-width:68ch}
+.group .row+.row{margin-top:18px}
+.more{display:flex;flex-wrap:wrap;gap:6px 24px}
+.sponsor{margin-top:clamp(44px,6vw,84px);padding:clamp(24px,3.4vw,48px);border:3px solid var(--red);display:grid;gap:14px;justify-items:start}
+.sponsor p{font-size:19px;max-width:52ch}
+.sponsor a{display:inline-flex;align-items:center;min-height:48px;padding:6px 24px;border-radius:24px;background:var(--red);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.sponsor a:hover{background:var(--ink);color:#fff}
 .group .row{margin-top:20px}
 .n4{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1000px){.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}

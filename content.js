@@ -7,7 +7,7 @@
 const SITE = {
   name: "David Ried",
   headline: "A splitboard you can ski downhill.",
-  intro: "This is my take on a splitboard. Most splitboards aren't meant for downhill skiing, but this one is. It rides as a snowboard, then comes apart into four parts, and two of them are a pair of downhill skis. The drawing comes from my CAD model.",
+  intro: "This is my take on a splitboard. Most splitboards aren't meant for downhill skiing, but this one is. It rides as a snowboard, then comes apart into four parts, and two of them are a pair of downhill skis.",
   email: "rieddav@umich.edu",
   links: [
     { label: "LinkedIn", text: "linkedin.com/in/david", url: "https://www.linkedin.com/in/david-ried-520206353/" }
@@ -88,9 +88,12 @@ const PARTS = [
 ];
 
 const MACHINING = {
-  title: "Cutting the aluminum",
+  title: "Lots of machining",
   text: "Every metal part came off a CNC machine, from a solid plate.",
-  feature: { date: "Sep 21, 2025", img: "me-cnc.jpg", text: "Troubleshooting an air leak in the CNC machine" },
+  feature: [
+    { date: "Sep 21, 2025", img: "me-cnc.jpg", text: "Troubleshooting an air leak in the CNC machine" },
+    { date: "Dec 26, 2025", img: "sim-cam.jpg", video: "sim-cam.mp4", text: "CAM simulation" }
+  ],
   clips: [
     { date: "Oct 4, 2025", img: "mill-slot.jpg", video: "mill-slot.mp4", text: "Stepping down into a slot" },
     { date: "Dec 14, 2025", img: "mill-pocket.jpg", video: "mill-pocket.mp4", text: "Outlining a small part" },
@@ -100,7 +103,7 @@ const MACHINING = {
 };
 
 const BINDING = {
-  title: "The binding on the board",
+  title: "The binding",
   text: "January 2026: the aluminum plate, latch and mounts working together. Turn the lever and the plate lifts off without tools.",
   shots: [
     { date: "Jan 5, 2026", img: "bind-demo.jpg", video: "bind-demo.mp4", text: "Taking the plate off" },
@@ -109,21 +112,21 @@ const BINDING = {
   ]
 };
 
-/* Simulations and CAD recordings */
+/* Finite element analysis only */
 const TESTED = {
   title: "Checked in software",
-  text: "Stress, bending and assembly in CAD, and every toolpath played back before the real cut.",
+  text: "Finite element analysis in Ansys: stress in the aluminum baseplate in snowboard mode and ski mode, then the failure plot and fiber direction for the carbon fiber highback.",
   shots: [
-    { date: "Dec 20, 2025", img: "sim-plate.jpg", video: "sim-plate.mp4", text: "Stress in the baseplate" },
-        { date: "Jan 3, 2026", img: "sim-highback.jpg", video: "sim-highback.mp4", text: "How far the highback bends" },
-        { date: "Dec 30, 2025", img: "sim-exploded.jpg", video: "sim-exploded.mp4", text: "How the plate goes together" },
-        { date: "Dec 26, 2025", img: "sim-toolpath.jpg", video: "sim-toolpath.mp4", text: "CAM simulation" }
+    { date: "Dec 20, 2025", img: "sim-plate.jpg", video: "sim-plate.mp4", text: "Stress in the baseplate, snowboard mode" },
+    { date: "Dec 20, 2025", img: "sim-ski.jpg", video: "sim-ski.mp4", text: "Stress in the baseplate, ski mode" },
+    { date: "Jan 3, 2026", img: "sim-stress.jpg", video: "sim-stress.mp4", text: "Composite failure plot of the highback" },
+    { date: "Dec 20, 2025", img: "sim-fiber.jpg", video: "sim-fiber.mp4", text: "Fiber direction on the highback" }
   ]
 };
 
 /* Parts that broke, didn't fit or got replaced */
 const REJECTS = {
-  title: "What it took to get there",
+  title: "Many, many fails",
   text: "Prototypes, spares and mistakes from about seven months of work.",
   shots: [
     { date: "Jan 5, 2026", img: "fail-prints.jpg", text: "A table of printed prototypes" },
@@ -145,17 +148,22 @@ const PROGRESS = {
 
 /* Everything on the Other projects tab. Each one gets a tile there and its own page.
    "cover" is the tile picture, "main" the big one on the page, "shots" the row below it.
-   "at" picks which part of a cropped clip shows. "grid" can be "film" for wide clips, "tall" or "square". "groups" adds more rows, each with its own heading.
+   "at" picks which part of a cropped clip shows. "grid" can be "film" for wide clips, "tall" or "square". "groups" adds more rows, each with its own heading; a group can hold several "rows".
    To add a project, copy one block, give it a new id, and change the text. */
 const PROJECTS = [
   {
     id: "gokart", name: "110 HP electric go-kart", when: "Mar 2026 to now", line: "Chassis, suspension and body, all designed from scratch",
     cover: "kart.jpg",
     text: [
-      "I designed the chassis, the front A-arm and rear trailing arm suspension, and the aerobody: seat, front bumper and rear wing. The chassis is TIG welded from chromoly steel.",
+      "All mechanical components were designed and simulated by myself. This includes the frame, suspension (front and rear), front bumper, seat, and rear wing.",
       "FEA covered the chassis, suspension and steering parts, and topology optimization shaped the rear trailing arm. CFD in ANSYS Fluent led to a redesigned body with a higher downforce-to-drag ratio."
     ],
-    links: [{ text: "@projectgokart70 on Instagram", url: "https://www.instagram.com/projectgokart70/" }],
+    links: [{ text: "@projectgokart70 on Instagram", url: "https://www.instagram.com/projectgokart70/" }, { text: "Sponsor the go-kart", url: "#sponsor" }],
+    sponsor: {
+      title: "Looking for sponsors",
+      text: "I'm looking for sponsors for the go-kart. If you or your company would be willing to support it, please reach out.",
+      button: "Email me about sponsoring", subject: "Go-kart sponsorship"
+    },
     spin: ["kart-1.jpg", "kart-2.jpg", "kart-3.jpg", "kart-4.jpg", "kart-5.jpg", "kart-6.jpg", "kart-7.jpg", "kart-8.jpg", "kart-9.jpg"],
     main: { date: "Jun 3, 2026", img: "kart-frame.jpg", video: "kart-frame.mp4", at: "50% 12%", text: "The welded chassis" },
     grid: "film",
@@ -167,7 +175,7 @@ const PROJECTS = [
     ]
 ,
     groups: [
-      { title: "Simulated before welding", text: "Colors show stress, from blue (low) to red (high).", grid: "film", shots: [
+      { title: "Simulated before welding", text: "", grid: "film", shots: [
         { date: "Mar 17, 2026", img: "kfea-chassis.jpg", video: "kfea-chassis.mp4", text: "Weight on the chassis" },
         { date: "Mar 17, 2026", img: "kfea-front.jpg", video: "kfea-front.mp4", text: "Front suspension" },
         { date: "Mar 17, 2026", img: "kfea-rear.jpg", video: "kfea-rear.mp4", text: "Rear trailing arms" },
@@ -207,7 +215,7 @@ const PROJECTS = [
         { date: "Dec 28, 2025", img: "solar-frame.jpg", text: "A bare frame" },
         { date: "Feb 23, 2025", img: "solar-corner.jpg", text: "A welded corner" },
         { date: "Mar 2, 2025", img: "solar-susp.jpg", text: "Trying out the A-arms" },
-        { img: "solar-motion.jpg", video: "solar-motion.mp4", text: "A-arm suspension moving" },
+        { img: "solar-front.jpg", video: "solar-front.mp4", text: "Final front suspension, turning around" },
         { img: "solar-cad.jpg", text: "Frame model with wheels" }
       ] }
     ]
@@ -240,69 +248,51 @@ const PROJECTS = [
     ]
   },
   {
-    id: "tower", name: "Science Olympiad tower", when: "", line: "As much load as possible for its own weight", side: true,
+    id: "science-olympiad", name: "Science Olympiad", when: "", line: "Tower, air trajectory, scrambler and Mission Possible",
     cover: "tower.jpg",
-    text: ["A lattice tower glued up from thin wood sticks. The goal is to hold as much load as possible for its own weight, so every stick has to earn its place. I printed a form with the tower's exact profile to build against."],
-    main: { img: "tower.jpg", text: "Finished tower" },
-    shots: [
-      { img: "tower-1806.jpg", text: "One tower on the scale" },
-      { img: "tower-2841.jpg", text: "A heavier build" },
-      { img: "tower-form.jpg", text: "3D printed building form" }
-    ]
-  },
-  {
-    id: "launcher", name: "Air trajectory launcher", when: "", line: "Fires a ball at a target with a dropped weight", side: true,
-    cover: "traj-final.jpg",
-    text: ["Also for Science Olympiad. A dropped weight pushes air through the barrel and fires a ball at a target. Each version made the aim easier to repeat, ending with a plywood plate drilled at set angles."],
-    main: { img: "launch.jpg", video: "launch.mp4", text: "First version firing" },
-    shots: [
-      { img: "traj-cad.jpg", text: "Printed air chamber in CAD" },
-      { img: "traj-second.jpg", text: "Bigger chamber, longer barrel" },
-      { img: "traj-final.jpg", text: "Final version with fixed angles" }
-    ],
+    text: ["Builds for four Science Olympiad events."],
+    jump: true,
     groups: [
-      { title: "Every version", text: "", grid: "tall", shots: [
-        { date: "Dec 30, 2025", img: "traj-all.jpg", video: "traj-all.mp4", text: "All of them in a row" },
-        { date: "Jan 22, 2025", img: "traj-wood.jpg", text: "CNC cut parts" }
-      ] }
-    ]
-  },
-  {
-    id: "vehicle", name: "Science Olympiad vehicle", when: "Spring 2024", line: "Launched by string, then rolls to a target",
-    cover: "car-gears.jpg",
-    text: ["A long, narrow vehicle on four printed wheels, with a wooden launcher that pulls it forward by string. The gears and brackets are 3D printed, and it took a pile of them to get one that worked."],
-    main: { date: "Dec 25, 2025", img: "car-gears.jpg", text: "Gears on the axle" },
-    grid: "film",
-    shots: [
-        { date: "May 3, 2024", img: "car-roll.jpg", video: "car-roll.mp4", text: "Rolling across the floor" },
-        { date: "May 3, 2024", img: "car-gym.jpg", video: "car-gym.mp4", text: "A run on a gym floor" }
-    ],
-    groups: [
-      { title: "Launcher and parts", text: "", grid: "square", shots: [
-        { date: "May 3, 2024", img: "car-start.jpg", video: "car-start.mp4", text: "Leaving the launcher" },
-        { date: "Jan 5, 2026", img: "car-prints.jpg", text: "Printed parts that got replaced" }
-      ] }
-    ]
-  },
-  {
-    id: "chain-reaction", name: "Chain reaction machine", when: "Early 2021", line: "Golf balls, dominoes and a fan, each setting off the next",
-    cover: "chain-close.jpg",
-    text: ["One of my earliest builds: a machine where each step sets off the next. The steps are numbered and labeled by hand, from the wedge under a golf ball to the fan and the dominoes."],
-    grid: "tall",
-    shots: [
+      { id: "tower", title: "Tower", text: "A lattice tower glued up from thin wood sticks, made to hold as much load as possible for its own weight. I printed a form with the tower's exact profile to build against.", shots: [
+        { img: "tower.jpg", text: "Finished tower" },
+        { img: "tower-1806.jpg", text: "One tower on the scale" },
+        { img: "tower-2841.jpg", text: "A heavier build" },
+        { img: "tower-form.jpg", text: "3D printed building form" }
+      ] },
+      { id: "launcher", title: "Air trajectory", text: "A dropped weight pushes air through the barrel and fires a ball at a target. Each version made the aim easier to repeat, ending with a plywood plate drilled at set angles.", shots: [
+        { img: "launch.jpg", video: "launch.mp4", text: "First version firing" },
+        { img: "traj-cad.jpg", text: "Printed air chamber in CAD" },
+        { img: "traj-second.jpg", text: "Bigger chamber, longer barrel" },
+        { img: "traj-final.jpg", text: "Final version with fixed angles" },
+        { date: "Jan 22, 2025", img: "traj-wood.jpg", text: "CNC cut parts" },
+        { date: "Dec 30, 2025", img: "traj-all.jpg", video: "traj-all.mp4", text: "All of them in a row" }
+      ] },
+      { id: "vehicle", title: "Scrambler vehicle", text: "A long, narrow vehicle on four printed wheels, with a wooden launcher that pulls it forward by string. The gears and brackets are 3D printed, and it took a pile of them to get one that worked.", rows: [
+        { grid: "film", shots: [
+          { date: "May 3, 2024", img: "car-roll.jpg", video: "car-roll.mp4", text: "Rolling across the floor" },
+          { date: "May 3, 2024", img: "car-gym.jpg", video: "car-gym.mp4", text: "A run on a gym floor" }
+        ] },
+        { shots: [
+          { date: "May 3, 2024", img: "car-start.jpg", video: "car-start.mp4", text: "Leaving the launcher" },
+          { date: "Dec 25, 2025", img: "car-gears.jpg", text: "Gears on the axle" },
+          { date: "Jan 5, 2026", img: "car-prints.jpg", text: "Printed parts that got replaced" }
+        ] }
+      ] },
+      { id: "chain-reaction", title: "Mission Possible", text: "A chain reaction machine where each step sets off the next. The steps are numbered and labeled by hand, from the wedge under a golf ball to the fan and the dominoes.", grid: "tall", shots: [
         { date: "Jan 8, 2021", img: "chain-run.jpg", video: "chain-run.mp4", text: "A full run" },
         { date: "Mar 17, 2021", img: "chain-close.jpg", video: "chain-close.mp4", text: "Up close" }
+      ] }
     ]
   },
   {
-    id: "shop-builds", name: "Shop builds", when: "2025", line: "A steel rail, a cutting board and a bowling pin",
+    id: "miscellaneous", name: "Miscellaneous", when: "2025", line: "A steel rail, a cutting board and a bowling pin",
     cover: "cutting-board.jpg",
     text: ["Smaller things I made in between, mostly to practice a tool or as a gift."],
     main: { date: "Dec 4, 2025", img: "rail.jpg", text: "Steel rail" },
     grid: "square",
     shots: [
-        { date: "Mar 8, 2025", img: "cutting-board.jpg", text: "End grain cutting board" },
-        { date: "Dec 17, 2025", img: "pin.jpg", text: "Bowling pin" }
+      { date: "Mar 8, 2025", img: "cutting-board.jpg", text: "End grain cutting board" },
+      { date: "Dec 17, 2025", img: "pin.jpg", text: "Bowling pin" }
     ]
   }
 ];
