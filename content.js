@@ -8,6 +8,8 @@ const SITE = {
   name: "David Ried",
   headline: "A splitboard you can ski downhill.",
   intro: "This is my take on a splitboard. Most splitboards aren't meant for downhill skiing, but this one is. It rides as a snowboard, then comes apart into four parts, and two of them are a pair of downhill skis.",
+  // The line and button under the intro
+  hire: { text: "I'm actively looking for internships.", button: "Email me", subject: "Internship" },
   email: "rieddav@umich.edu",
   links: [
     { label: "LinkedIn", text: "linkedin.com/in/david", url: "https://www.linkedin.com/in/david-ried-520206353/" }
@@ -191,10 +193,15 @@ const PROJECTS = [
     main: { img: "fb-door.jpg", text: "A pair on a door" },
     shots: [
       { img: "fb-render.jpg", text: "Early render" },
-      { img: "fb-fea.jpg", text: "Stress in the door bracket" },
       { img: "fb-cnc.jpg", video: "fb-cnc.mp4", text: "Cutting a hold on the CNC" },
       { img: "fb-swap.jpg", video: "fb-swap.mp4", text: "Swapping a hold" },
       { img: "fb-hang.jpg", video: "fb-hang.mp4", text: "Pull-ups on a pair" }
+    ],
+    groups: [
+      { title: "FEA of the door hinge and pull-up bar mount", shots: [
+        { date: "Oct 27, 2026", img: "fb-hinge.jpg", video: "fb-hinge.mp4", text: "Stress in the door hinge as the load goes on" },
+        { date: "Oct 14, 2026", img: "fb-pullup.jpg", text: "Stress in the pull-up bar mount" }
+      ] }
     ]
   },
   {

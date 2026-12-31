@@ -12,6 +12,7 @@
   document.querySelectorAll('[data-name]').forEach(n => n.textContent = SITE.name);
   $('headline').textContent = SITE.headline;
   $('intro').textContent = SITE.intro;
+  $('hire').innerHTML = `${esc(SITE.hire.text)} <a href="mailto:${esc(SITE.email)}?subject=${encodeURIComponent(SITE.hire.subject)}">${esc(SITE.hire.button)}</a>`;
 
   $('parts').innerHTML = PARTS.map((p, i) => `<article class="part" id="${esc(p.id)}">
       <div class="about"><h3><span>${i + 1}</span>${esc(p.name)}</h3><p>${esc(p.text)}</p></div>
