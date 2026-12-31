@@ -92,15 +92,12 @@ const MACHINING = {
   text: "Every metal part came off a CNC machine, from a solid plate.",
   feature: { date: "Sep 21, 2025", img: "me-cnc.jpg", text: "Troubleshooting an air leak in the CNC machine",
     about: "The machine is opened up so I could trace an air leak. The fittings, hex keys and wrenches from the job are spread out on the table." },
+  // Only the date shows under these clips. "text" is what screen readers say.
   clips: [
-    { date: "Oct 4, 2025", img: "mill-slot.jpg", video: "mill-slot.mp4", text: "Stepping down into a slot",
-      about: "A close view of the end mill inside a slot. It cuts a little deeper on each pass, which leaves the smooth step you can see around the hole." },
-    { date: "Dec 14, 2025", img: "mill-pocket.jpg", video: "mill-pocket.mp4", text: "Outlining a small part",
-      about: "The cutter follows the outline of a part again and again, a bit deeper each time, until it's free from the plate." },
-    { date: "Nov 16, 2025", img: "mill-hole.jpg", video: "mill-hole.mp4", text: "Opening up a round pocket",
-      about: "The tool spirals outward to make a round pocket wider than itself. Chips pile up quickly at this stage." },
-    { date: "Nov 20, 2025", img: "mill-carbon.jpg", video: "mill-carbon.mp4", text: "Chips flying off the baseplate",
-      about: "Pocketing the newer baseplate. The openings being cut here are the ones that later show carbon fiber." }
+    { date: "Oct 4, 2025", img: "mill-slot.jpg", video: "mill-slot.mp4", text: "Stepping down into a slot" },
+    { date: "Dec 14, 2025", img: "mill-pocket.jpg", video: "mill-pocket.mp4", text: "Outlining a small part" },
+    { date: "Nov 16, 2025", img: "mill-hole.jpg", video: "mill-hole.mp4", text: "Opening up a round pocket" },
+    { date: "Nov 20, 2025", img: "mill-carbon.jpg", video: "mill-carbon.mp4", text: "Chips flying off the baseplate" }
   ]
 };
 
