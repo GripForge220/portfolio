@@ -8,8 +8,6 @@ const SITE = {
   name: "David Ried",
   headline: "A splitboard you can ski downhill.",
   intro: "This is my take on a splitboard. Most splitboards aren't meant for downhill skiing, but this one is. It rides as a snowboard, then comes apart into four parts, and two of them are a pair of downhill skis.",
-  // The line and button under the intro
-  hire: { text: "I'm actively looking for internships.", button: "Email me", subject: "Internship" },
   email: "rieddav@umich.edu",
   links: [
     { label: "LinkedIn", text: "linkedin.com/in/david", url: "https://www.linkedin.com/in/david-ried-520206353/" }
