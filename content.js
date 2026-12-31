@@ -83,7 +83,7 @@ const PARTS = [
       { date: "Nov 29, 2025", img: "carbon-laid.jpg", text: "Dry carbon on the mold" },
       { date: "Nov 29, 2025", img: "highback-bag.jpg", text: "Under vacuum" }
     ],
-    result: { date: "Nov 30, 2025", img: "highback.jpg", text: "The shell, fresh off the mold" }
+    result: { date: "Dec 2, 2025", img: "highback-trim.jpg", text: "The finished shell, trimmed to shape" }
   }
 ];
 
@@ -186,7 +186,7 @@ const PROJECTS = [
     cover: "fb-pair.jpg",
     text: [
       "This climbing hangboard mounts on a door with no permanent installation. You can swap the holds and change the spacing between them.",
-      "I used ANSYS to check the mount and the door hinges under bodyweight, then load tested the holds. Each unit used to take 15 minutes to machine. With better toolpaths and vacuum workholding, it takes 6."
+      "I used ANSYS to check the mount and the door hinges under bodyweight, then load tested the holds."
     ],
     links: [{ text: "gripforge.us", url: "http://gripforge.us" }],
     main: { img: "fb-door.jpg", text: "A pair on a door" },
