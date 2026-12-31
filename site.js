@@ -82,7 +82,7 @@
   $('links').innerHTML = `<dt>Email</dt><dd><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd>` +
     SITE.links.map(l => `<dt>${esc(l.label)}</dt><dd>${l.url ? `<a href="${esc(l.url)}">${esc(l.text)}</a>` : esc(l.text)}</dd>`).join('');
 
-  // Two tabs on one page: the skiboard, and everything under #projects
+  // Two tabs on one page: the splitboard, and everything under #projects
   const pages = [...document.querySelectorAll('.page')];
   const route = () => {
     let to = null;

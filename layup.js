@@ -11,7 +11,7 @@
   const starts = LAYUP.layers.map(l => film(l.at));
 
   sec.innerHTML = `<div class="wrap lead"><h2>${LAYUP.title}</h2><p>${LAYUP.text}</p></div>
-    <div class="film"><video muted playsinline preload="${calm ? 'metadata' : 'auto'}" poster="images/${LAYUP.poster}" aria-label="Timelapse of the skiboard layup, seen from above"></video><div class="clock">0 min</div></div>
+    <div class="film"><video muted playsinline preload="${calm ? 'metadata' : 'auto'}" poster="images/${LAYUP.poster}" aria-label="Timelapse of the splitboard layup, seen from above"></video><div class="clock">0 min</div></div>
     <div class="wrap">
       <div class="drive"><button type="button">Play</button><div class="scrub">${starts.map(s => `<i style="left:calc(12px + (100% - 24px)*${s / F[2]} - 1px)"></i>`).join('')}<input type="range" min="0" max="${F[2]}" step="0.03" value="0" aria-label="Move through the layup"></div></div>
       <div class="build">

@@ -6,13 +6,13 @@
 
 const SITE = {
   name: "David Ried",
-  headline: "I design parts in CAD, then build them myself.",
-  intro: "This is my skiboard: a splitboard in four parts that rides as a snowboard or as a pair of downhill skis. The shape here comes from my CAD model, and the artwork from the real board.",
+  headline: "A splitboard you can ski downhill.",
+  intro: "This is my take on a splitboard. Most splitboards aren't meant for downhill skiing, but this one is. It rides as a snowboard, then comes apart into four parts, and two of them are a pair of downhill skis. The drawing comes from my CAD model.",
   email: "rieddav@umich.edu",
   links: [
     { label: "LinkedIn", text: "linkedin.com/in/david", url: "https://www.linkedin.com/in/david-ried-520206353/" }
   ],
-  photo: { date: "Oct 2, 2025", img: "me-board.jpg", text: "Me with the board", about: "The skiboard two days after the layup, back when it was still one piece." },
+  photo: { date: "Oct 2, 2025", img: "me-board.jpg", text: "Me with the board", about: "The splitboard two days after the layup, back when it was still one piece." },
   // Each line in quotes is one paragraph.
   about: [
     "I study Mechanical Engineering at the University of Michigan, class of 2030, and I'm on the solar car team there.",
@@ -36,7 +36,7 @@ const LAYUP = {
   ]
 };
 
-/* The four parts of the skiboard. Each has a few "steps" and one "result" photo. */
+/* The four parts of the splitboard. Each has a few "steps" and one "result" photo. */
 const PARTS = [
   {
     id: "board", name: "Board",
@@ -149,7 +149,7 @@ const TESTED = {
           about: "The carbon highback pushed from behind in Ansys. The top edge moves the most, about 10 mm at peak load, while the heel stays put." },
         { date: "Dec 30, 2025", img: "sim-exploded.jpg", video: "sim-exploded.mp4", text: "How the plate goes together",
           about: "The CAD assembly closing up: a top plate, a bottom plate, and the latch linkage caught between them." },
-        { date: "Dec 26, 2025", img: "sim-toolpath.jpg", video: "sim-toolpath.mp4", text: "Rehearsing the cut",
+        { date: "Dec 26, 2025", img: "sim-toolpath.jpg", video: "sim-toolpath.mp4", text: "CAM simulation",
           about: "The CNC program played back in Fusion 360, ten times faster than the recording. Running it on screen catches a bad move before it ruins a plate." }
   ]
 };
@@ -172,7 +172,7 @@ const REJECTS = {
 
 const PROGRESS = {
   title: "Work in progress",
-  text: "Where the skiboard bindings stood in December 2025: a new mold, carbon links and another plate.",
+  text: "Where the splitboard bindings stood in December 2025: a new mold, carbon links and another plate.",
   shots: [
     { date: "Dec 13, 2025", img: "wip-mold.jpg", text: "Printing a new mold",
       about: "A new mold nearly done on the 3D printer, ready for the next round of carbon fiber parts." },
