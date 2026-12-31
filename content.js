@@ -15,7 +15,8 @@ const SITE = {
   photo: { date: "Oct 2, 2025", img: "me-board.jpg", text: "Me with the board" },
   // Each line in quotes is one paragraph.
   about: [
-    "I study Mechanical Engineering at the University of Michigan, class of 2030. I love to design and build functional parts and products, and am actively looking for internships. If you think you can see me on your team, please reach out and I'd love to chat!"
+    "I study Mechanical Engineering at the University of Michigan, class of 2030.",
+    "I love to design and build functional parts and products, and am actively looking for internships. If you think you can see me on your team, please reach out and I'd love to chat!"
   ]
 };
 
