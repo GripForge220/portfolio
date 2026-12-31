@@ -15,24 +15,24 @@ const SITE = {
   photo: { date: "Oct 2, 2025", img: "me-board.jpg", text: "Me with the board" },
   // Each line in quotes is one paragraph.
   about: [
-    "I study Mechanical Engineering at the University of Michigan, class of 2030, and I'm on the solar car team there.",
-    "I would rather make a part than order one. Most of my projects start as a CAD model, go through a few printed versions, and end up in aluminum, wood or carbon fiber."
+    "I study Mechanical Engineering at the University of Michigan, class of 2030. I'm on the solar car team there.",
+    "I have over 150 hours on CNC machines and over 170 hours of welding. Most of my projects start as a CAD model and go through a few 3D printed versions before I cut the real part."
   ]
 };
 
 /* The layup timelapse. "at" is the minute of the real recording when each layer starts. */
 const LAYUP = {
   title: "54 minutes, six layers",
-  text: "The whole layup, filmed from above on September 30, 2025 and sped up about 100 times. Resin starts to set once it's mixed, so every layer had to be cut and ready before the first one went down.",
+  text: "I filmed the whole layup from above on September 30, 2025. This plays about 100 times faster. Resin starts to set once it's mixed, so I had every layer cut and ready before the first one went down.",
   video: "layup.mp4", small: "layup-small.mp4", poster: "layup.jpg",
   layers: [
     { name: "Base", at: 0, img: "layer-base.webp", text: "Black PTEX sheet, coated in resin" },
     { name: "VDS rubber", at: 5.4, img: "layer-rubber.webp", text: "Four strips that dampen vibration" },
     { name: "Fiberglass", at: 8.8, img: "layer-glass.webp", text: "Laid dry, then wet out by hand" },
     { name: "Wood core", at: 15.8, img: "layer-core.webp", text: "Skis and center pieces, already shaped" },
-    { name: "Fiberglass", at: 21.4, img: "layer-glass2.webp", text: "Sandwiches the core" },
+    { name: "Fiberglass", at: 21.4, img: "layer-glass2.webp", text: "Covers the top of the core" },
     { name: "Top sheet", at: 28.1, img: "layer-top.webp", text: "The printed artwork" },
-    { name: "Breather", at: 31.8, img: "layer-breather.webp", text: "Gives trapped air a way out" },
+    { name: "Breather", at: 31.8, img: "layer-breather.webp", text: "Lets trapped air out" },
     { name: "Vacuum bag", at: 32.7, img: "layer-bag.webp", text: "Sealed, then pumped down to press it flat" }
   ]
 };
@@ -54,7 +54,7 @@ const PARTS = [
   },
   {
     id: "baseplate", name: "Baseplate",
-    text: "The plate your boot stands on. It began as a 3D printed truss, was redesigned with an adjustable toe and a center latch, and was then cut from aluminum. Topology optimization decided where the metal goes. The latest version fills its pockets with carbon fiber.",
+    text: "Your boot stands on this plate. The first version was a 3D printed truss. I redesigned it with an adjustable toe and a center latch, then cut it from aluminum. I used topology optimization to decide where the metal goes. The latest version has carbon fiber in the pockets.",
     steps: [
       { date: "Jun 12, 2025", img: "plate-print.jpg", text: "First idea, 3D printed" },
       { date: "Jul 7, 2025", img: "plate-print2.jpg", text: "Redesign with a sliding toe" },
@@ -65,7 +65,7 @@ const PARTS = [
   },
   {
     id: "interface", name: "Interface",
-    text: "The hardware between binding and board. It bridges both split lines, so it holds the parts together when the board is a snowboard. I ran a stress analysis on the bridge before cutting metal.",
+    text: "This hardware connects the binding to the board. It crosses both split lines, so it also holds the parts together when the board is a snowboard. I ran a stress analysis on the bridge before I cut any metal.",
     steps: [
       { date: "Jun 22, 2025", img: "slot-plate.jpg", text: "Slotted mounting plate" },
       { date: "Jun 28, 2025", img: "bracket-cad.jpg", text: "Bridge across the split lines" },
@@ -76,7 +76,7 @@ const PARTS = [
   },
   {
     id: "highback", name: "Highback",
-    text: "The carbon fiber shell that supports the back of the boot. I printed a mold, practiced on flat panels and a phone case, then laid carbon over the mold and pulled resin through it under vacuum. A composites analysis checked the layup.",
+    text: "This carbon fiber shell supports the back of the boot. I printed the mold, then practiced on flat panels and a phone case. For the real part I laid dry carbon over the mold and pulled resin through it under vacuum. I checked the layup with a composites analysis.",
     steps: [
       { date: "Jun 12, 2025", img: "highback-cad.jpg", text: "Model of the shell and plate" },
       { date: "Oct 19, 2025", img: "mold.jpg", text: "3D printed mold" },
@@ -89,7 +89,7 @@ const PARTS = [
 
 const MACHINING = {
   title: "Lots of machining",
-  text: "Every metal part came off a CNC machine, from a solid plate.",
+  text: "I cut every metal part on a CNC machine from solid plate.",
   feature: [
     { date: "Sep 21, 2025", img: "me-cnc.jpg", text: "Troubleshooting an air leak in the CNC machine" },
     { date: "Dec 26, 2025", img: "sim-cam.jpg", video: "sim-cam.mp4", text: "CAM simulation" }
@@ -104,7 +104,7 @@ const MACHINING = {
 
 const BINDING = {
   title: "The binding",
-  text: "January 2026: the aluminum plate, latch and mounts working together. Turn the lever and the plate lifts off without tools.",
+  text: "This is the binding in January 2026. Turn the lever and the plate lifts off without tools.",
   shots: [
     { date: "Jan 5, 2026", img: "bind-demo.jpg", video: "bind-demo.mp4", text: "Taking the plate off" },
         { date: "Jan 5, 2026", img: "bind-plate.jpg", text: "Plate locked in place" },
@@ -115,7 +115,7 @@ const BINDING = {
 /* Finite element analysis only */
 const TESTED = {
   title: "Checked in software",
-  text: "Finite element analysis in Ansys: stress in the aluminum baseplate in snowboard mode and ski mode, then the failure plot and fiber direction for the carbon fiber highback.",
+  text: "I ran these in Ansys. The first two show stress in the aluminum baseplate, once in snowboard mode and once in ski mode. The other two are the carbon fiber highback: the failure plot, then the fiber direction.",
   shots: [
     { date: "Dec 20, 2025", img: "sim-plate.jpg", video: "sim-plate.mp4", text: "Stress in the baseplate, snowboard mode" },
     { date: "Dec 20, 2025", img: "sim-ski.jpg", video: "sim-ski.mp4", text: "Stress in the baseplate, ski mode" },
@@ -127,7 +127,7 @@ const TESTED = {
 /* Parts that broke, didn't fit or got replaced */
 const REJECTS = {
   title: "Many, many fails",
-  text: "Prototypes, spares and mistakes from about seven months of work.",
+  text: "These are prototypes and mistakes from about seven months of work.",
   shots: [
     { date: "Jan 5, 2026", img: "fail-prints.jpg", text: "A table of printed prototypes" },
         { date: "Dec 30, 2025", img: "metal-parts.jpg", text: "Every aluminum part so far" },
@@ -138,7 +138,7 @@ const REJECTS = {
 
 const PROGRESS = {
   title: "Work in progress",
-  text: "Where the splitboard bindings stood in December 2025: a new mold, carbon links and another plate.",
+  text: "In December 2025 I was printing a new mold and cutting links from a carbon panel. I was also partway through another plate.",
   shots: [
     { date: "Dec 13, 2025", img: "wip-mold.jpg", text: "Printing a new mold" },
     { date: "Dec 16, 2025", img: "wip-carbon.jpg", text: "Cutting links from a carbon panel" },
@@ -152,16 +152,16 @@ const PROGRESS = {
    To add a project, copy one block, give it a new id, and change the text. */
 const PROJECTS = [
   {
-    id: "gokart", name: "110 HP electric go-kart", when: "Mar 2026 to now", line: "Chassis, suspension and body, all designed from scratch",
+    id: "gokart", name: "110 HP electric go-kart", when: "Mar 2026 to now", line: "I designed and simulated every mechanical part",
     cover: "kart.jpg",
     text: [
       "All mechanical components were designed and simulated by myself. This includes the frame, suspension (front and rear), front bumper, seat, and rear wing.",
-      "FEA covered the chassis, suspension and steering parts, and topology optimization shaped the rear trailing arm. CFD in ANSYS Fluent led to a redesigned body with a higher downforce-to-drag ratio."
+      "I ran FEA on the chassis and on the suspension and steering parts, then used topology optimization on the rear trailing arm. After running CFD in ANSYS Fluent I redesigned the body. The new one has a higher downforce-to-drag ratio."
     ],
     links: [{ text: "@projectgokart70 on Instagram", url: "https://www.instagram.com/projectgokart70/" }, { text: "Sponsor the go-kart", url: "#sponsor" }],
     sponsor: {
       title: "Looking for sponsors",
-      text: "I'm looking for sponsors for the go-kart. If you or your company would be willing to support it, please reach out.",
+      text: "I'm looking for sponsors for the go-kart. If you or your company would be willing to support it, please email me.",
       button: "Email me about sponsoring", subject: "Go-kart sponsorship"
     },
     spin: ["kart-1.jpg", "kart-2.jpg", "kart-3.jpg", "kart-4.jpg", "kart-5.jpg", "kart-6.jpg", "kart-7.jpg", "kart-8.jpg", "kart-9.jpg"],
@@ -186,8 +186,8 @@ const PROJECTS = [
     id: "frameboard", name: "GripForge Frameboard", when: "Jul 2026 to now", line: "A climbing hangboard that hooks onto a door",
     cover: "fb-pair.jpg",
     text: [
-      "A modular climbing hangboard that mounts on a door with no permanent installation. The holds swap out and the spacing adjusts.",
-      "I checked the mount and the door hinges under bodyweight in ANSYS, then load tested the holds. Better toolpaths and a vacuum workholding setup cut machining time by 60%, from 15 to 6 minutes a unit."
+      "This climbing hangboard mounts on a door with no permanent installation. You can swap the holds and change the spacing between them.",
+      "I used ANSYS to check the mount and the door hinges under bodyweight, then load tested the holds. Each unit used to take 15 minutes to machine. With better toolpaths and vacuum workholding, it takes 6."
     ],
     links: [{ text: "gripforge.us", url: "http://gripforge.us" }],
     main: { img: "fb-door.jpg", text: "A pair on a door" },
@@ -203,14 +203,14 @@ const PROJECTS = [
     id: "solar-car", name: "Solar race car", when: "2022 to 2026", line: "2nd in the 2026 Solar Car Challenge, Advanced Division",
     cover: "solar-weld.jpg",
     text: [
-      "I was captain and mechanical lead of the Okemos Solar Racing Club, leading a team of 10 to design, build and test a single passenger car on an engineering budget under $15,000.",
-      "I designed the A-arm suspension with built-in braking and steering, and a weight-optimized steel frame. I also used SOLIDWORKS CFD to refine the bodywork."
+      "I was captain and mechanical lead of the Okemos Solar Racing Club. I led a team of 10 that designed and built a single passenger car. The engineering budget was under $15,000.",
+      "I designed the A-arm suspension, which has the brakes and steering built in. I also designed the steel frame and optimized it for weight. For the body, I used SOLIDWORKS CFD."
     ],
     figures: [["2nd", "place in the 2026 Advanced Division"], ["600+", "miles driven on solar power alone"], ["35 mph", "average speed, 75% faster than the 2023 car"]],
     links: [{ text: "okemosracing.org", url: "http://okemosracing.org" }],
     main: { img: "solar.jpg", fit: true, text: "Registration drawing" },
     groups: [
-      { title: "Frame and suspension", text: "Steel tube, cut and welded in the shop.", shots: [
+      { title: "Frame and suspension", text: "We cut and welded the frame from steel tube in the shop.", shots: [
         { date: "Jun 27, 2025", img: "solar-weld.jpg", text: "Welding the frame" },
         { date: "Dec 28, 2025", img: "solar-frame.jpg", text: "A bare frame" },
         { date: "Feb 23, 2025", img: "solar-corner.jpg", text: "A welded corner" },
@@ -224,8 +224,8 @@ const PROJECTS = [
     id: "custom-skis", name: "Custom skis", when: "2023 to 2024", line: "Layered composites around a wood core",
     cover: "ski-shop.jpg",
     text: [
-      "I researched, designed and built a pair of skis from scratch, then skied on them.",
-      "It taught me how layered composites work: structural epoxies, damping plastics and rubbers, urethane resins, expanding epoxies and composite wood cores."
+      "I designed and built a pair of skis from scratch, then skied on them.",
+      "This project taught me how layered composites work. I learned to use structural epoxies and urethane resins around a wood core, and how plastic and rubber layers dampen vibration."
     ],
     links: [{ text: "Watch the skis on YouTube", url: "https://youtu.be/SKVLrgM6dD4?t=49" }],
     main: { date: "Dec 15, 2024", img: "ski-shop.jpg", text: "Shaping the wood cores" },
@@ -250,16 +250,16 @@ const PROJECTS = [
   {
     id: "science-olympiad", name: "Science Olympiad", when: "", line: "Tower, air trajectory, scrambler and Mission Possible",
     cover: "tower.jpg",
-    text: ["Builds for four Science Olympiad events."],
+    text: ["I built these for four Science Olympiad events."],
     jump: true,
     groups: [
-      { id: "tower", title: "Tower", text: "A lattice tower glued up from thin wood sticks, made to hold as much load as possible for its own weight. I printed a form with the tower's exact profile to build against.", shots: [
+      { id: "tower", title: "Tower", text: "I glued this lattice tower up from thin wood sticks. The goal is to hold as much load as possible for its own weight. I 3D printed a form with the tower's exact profile to build against.", shots: [
         { img: "tower.jpg", text: "Finished tower" },
         { img: "tower-1806.jpg", text: "One tower on the scale" },
         { img: "tower-2841.jpg", text: "A heavier build" },
         { img: "tower-form.jpg", text: "3D printed building form" }
       ] },
-      { id: "launcher", title: "Air trajectory", text: "A dropped weight pushes air through the barrel and fires a ball at a target. Each version made the aim easier to repeat, ending with a plywood plate drilled at set angles.", shots: [
+      { id: "launcher", title: "Air trajectory", text: "A dropped weight pushes air through the barrel and fires a ball at a target. I built several versions to make the aim easier to repeat. The last one has a plywood plate drilled at set angles.", shots: [
         { img: "launch.jpg", video: "launch.mp4", text: "First version firing" },
         { img: "traj-cad.jpg", text: "Printed air chamber in CAD" },
         { img: "traj-second.jpg", text: "Bigger chamber, longer barrel" },
@@ -267,7 +267,7 @@ const PROJECTS = [
         { date: "Jan 22, 2025", img: "traj-wood.jpg", text: "CNC cut parts" },
         { date: "Dec 30, 2025", img: "traj-all.jpg", video: "traj-all.mp4", text: "All of them in a row" }
       ] },
-      { id: "vehicle", title: "Scrambler vehicle", text: "A long, narrow vehicle on four printed wheels, with a wooden launcher that pulls it forward by string. The gears and brackets are 3D printed, and it took a pile of them to get one that worked.", rows: [
+      { id: "vehicle", title: "Scrambler vehicle", text: "This vehicle is long and narrow, with four 3D printed wheels. A wooden launcher pulls it forward by string. I printed the gears and brackets too, and went through a lot of them before they worked.", rows: [
         { grid: "film", shots: [
           { date: "May 3, 2024", img: "car-roll.jpg", video: "car-roll.mp4", text: "Rolling across the floor" },
           { date: "May 3, 2024", img: "car-gym.jpg", video: "car-gym.mp4", text: "A run on a gym floor" }
@@ -278,7 +278,7 @@ const PROJECTS = [
           { date: "Jan 5, 2026", img: "car-prints.jpg", text: "Printed parts that got replaced" }
         ] }
       ] },
-      { id: "chain-reaction", title: "Mission Possible", text: "A chain reaction machine where each step sets off the next. The steps are numbered and labeled by hand, from the wedge under a golf ball to the fan and the dominoes.", grid: "tall", shots: [
+      { id: "chain-reaction", title: "Mission Possible", text: "Each step in this machine sets off the next one. I numbered and labeled the steps by hand. One is a wedge under a golf ball, and later ones use a fan and dominoes.", grid: "tall", shots: [
         { date: "Jan 8, 2021", img: "chain-run.jpg", video: "chain-run.mp4", text: "A full run" },
         { date: "Mar 17, 2021", img: "chain-close.jpg", video: "chain-close.mp4", text: "Up close" }
       ] }
@@ -287,7 +287,7 @@ const PROJECTS = [
   {
     id: "miscellaneous", name: "Miscellaneous", when: "2025", line: "A steel rail, a cutting board and a bowling pin",
     cover: "cutting-board.jpg",
-    text: ["Smaller things I made in between, mostly to practice a tool or as a gift."],
+    text: ["I made these between bigger projects, mostly to practice with a tool or as a gift."],
     main: { date: "Dec 4, 2025", img: "rail.jpg", text: "Steel rail" },
     grid: "square",
     shots: [
