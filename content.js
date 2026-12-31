@@ -7,7 +7,7 @@
 const SITE = {
   name: "David Ried",
   headline: "I design parts in CAD, then build them myself.",
-  intro: "This is my skiboard: a splitboard in four parts that rides as a snowboard or as a pair of downhill skis. The outline and artwork here are traced from the real board.",
+  intro: "This is my skiboard: a splitboard in four parts that rides as a snowboard or as a pair of downhill skis. The shape here comes from my CAD model, and the artwork from the real board.",
   email: "rieddav@umich.edu",
   links: [
     { label: "LinkedIn", text: "linkedin.com/in/david", url: "https://www.linkedin.com/in/david-ried-520206353/" }
