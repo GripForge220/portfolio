@@ -25,14 +25,14 @@ const LAYUP = {
   text: "This is the entire layup process for the splitboard. It took around an hour and overall went pretty smoothly. It doesn't show in the video, but there was a small leak in the vacuum bag that I was never able to find, so I resorted to regular clamps. The pressure along the board was slightly uneven, but it still turned out decent.",
   video: "layup.mp4", small: "layup-small.mp4", poster: "layup.jpg",
   layers: [
-    { name: "Base", at: 0, img: "layer-base.webp", text: "Black PTEX sheet, coated in resin" },
-    { name: "VDS rubber", at: 5.4, img: "layer-rubber.webp", text: "Four strips that dampen vibration" },
-    { name: "Fiberglass", at: 8.8, img: "layer-glass.webp", text: "Laid dry, then wet out by hand" },
-    { name: "Wood core", at: 15.8, img: "layer-core.webp", text: "Skis and center pieces, already shaped" },
-    { name: "Fiberglass", at: 21.4, img: "layer-glass2.webp", text: "Covers the top of the core" },
-    { name: "Top sheet", at: 28.1, img: "layer-top.webp", text: "The printed artwork" },
-    { name: "Breather", at: 31.8, img: "layer-breather.webp", text: "Lets trapped air out" },
-    { name: "Vacuum bag", at: 32.7, img: "layer-bag.webp", text: "Sealed, then pumped down to press it flat" }
+    { name: "Base", at: 0, img: "stack-base.webp", text: "Black PTEX sheet with steel edges, coated in resin" },
+    { name: "VDS rubber", at: 5.4, img: "stack-rubber.webp", text: "Four strips that dampen vibration" },
+    { name: "Fiberglass", at: 8.8, img: "stack-glass.webp", text: "Laid dry, then wet out by hand" },
+    { name: "Wood core", at: 15.8, img: "stack-core.webp", text: "Skis and center pieces, already shaped" },
+    { name: "Fiberglass", at: 21.4, img: "stack-glass.webp", text: "Covers the top of the core" },
+    { name: "Top sheet", at: 28.1, img: "stack-top.webp", text: "The printed artwork" },
+    { name: "Breather", at: 31.8, img: "stack-breather.webp", text: "Lets trapped air out" },
+    { name: "Vacuum bag", at: 32.7, img: "stack-bag.webp", text: "Sealed, then pumped down to press it flat" }
   ]
 };
 

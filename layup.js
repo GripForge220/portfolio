@@ -15,13 +15,14 @@
     <div class="wrap">
       <div class="drive"><button type="button">Play</button><div class="scrub">${starts.map(s => `<i style="left:calc(12px + (100% - 24px)*${s / F[2]} - 1px)"></i>`).join('')}<input type="range" min="0" max="${F[2]}" step="0.03" value="0" aria-label="Move through the layup"></div></div>
       <div class="build">
-        <div class="stack" aria-hidden="true"><div class="scene"><div class="tilt">${LAYUP.layers.map((l, i) => `<img src="images/${l.img}" alt="" style="--i:${i}">`).join('')}</div></div></div>
+        <div class="layers3d" aria-hidden="true">${LAYUP.layers.map((l, i) => `<img src="images/${l.img}" alt="" style="--i:${i}">`).join('')}</div>
         <ol id="layers">${LAYUP.layers.map((l, i) => `<li><button type="button" data-go="${i}"><span>${Math.floor(l.at)} min</span><b>${l.name}</b><em>${l.text}</em></button></li>`).join('')}</ol>
       </div>
     </div>`;
 
   const q = s => sec.querySelector(s), video = q('video'), bar = q('input'), play = q('.drive button'), clock = q('.clock');
-  const sheets = [...sec.querySelectorAll('.stack img')], rows = [...sec.querySelectorAll('[data-go]')];
+  const sheets = [...sec.querySelectorAll('.layers3d img')], rows = [...sec.querySelectorAll('[data-go]')];
+  const pile = q('.layers3d');
   video.src = 'images/' + (matchMedia('(max-width: 760px)').matches ? LAYUP.small : LAYUP.video);
 
   // Some hosts can't jump around inside a video. If so, load the whole file first.
@@ -44,6 +45,10 @@
       const k = Math.min(1, Math.max(0, (t - starts[i]) / .9 + (i ? 0 : 1)));
       im.style.setProperty('--up', (1 - k) ** 3);
     });
+    // The vacuum bag goes on last and presses the layers together until the film ends
+    const press = Math.min(1, Math.max(0, (t - starts[starts.length - 1] - 1.2) / 1.1));
+    pile.classList.toggle('live', !video.paused && !video.ended);
+    pile.style.setProperty('--gap', video.ended ? 1 : 1 - .86 * press * press * (3 - 2 * press));
     rows.forEach((r, i) => { r.classList.toggle('on', i <= now); r.classList.toggle('now', i === now); });
   };
   const label = () => play.textContent = !video.paused ? 'Pause' : video.ended ? 'Replay' : 'Play';
@@ -51,7 +56,7 @@
   let touched = calm;
   video.addEventListener('play', () => { label(); loop(); });
   video.addEventListener('pause', label);
-  video.addEventListener('ended', label);
+  video.addEventListener('ended', () => { label(); draw(video.currentTime); });
   video.addEventListener('seeked', () => { if (video.paused) draw(video.currentTime); });
   play.addEventListener('click', () => { touched = true; video.paused ? video.play().catch(() => {}) : video.pause(); });
   bar.addEventListener('input', () => { touched = true; video.pause(); video.currentTime = +bar.value; draw(+bar.value); });
@@ -61,6 +66,12 @@
     touched = true;
     video.currentTime = starts[b.dataset.go] + (calm ? 1 : .02);
     if (!calm) video.play().catch(() => {});
+  });
+
+  // Point at a name in the list to pick that layer out of the stack
+  rows.forEach((r, i) => {
+    r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') sheets.forEach((im, n) => im.classList.toggle('dim', n !== i)); });
+    r.addEventListener('pointerleave', () => sheets.forEach(im => im.classList.remove('dim')));
   });
 
   // Until it plays, show the finished stack
