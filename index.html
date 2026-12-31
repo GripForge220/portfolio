@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Ried's engineering portfolio</title>
+<meta name="description" content="David Ried, mechanical engineering student at the University of Michigan. A snowboard that splits into two skis, an electric go-kart, a climbing hangboard, a solar race car, custom skis and more.">
+<meta property="og:title" content="David Ried's engineering portfolio">
+<meta property="og:image" content="https://gripforge220.github.io/portfolio/images/fb-render.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23d8102f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=National+Park:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+  <b data-name>David Ried</b>
+  <a href="#skiboard" data-tab="skiboard">Skiboard</a><a href="#projects" data-tab="projects">Other projects</a><a href="#resume" data-tab="resume">Resume</a><a href="#contact">Contact</a>
+</div></nav>
+
+<main>
+<div class="page" id="skiboard">
+  <header class="wrap">
+    <div class="top"><h1 id="headline"></h1><p id="intro"></p></div>
+    <svg id="drawing" viewBox="-20 -196 1040 390" role="group" aria-label="Top view of the skiboard with its bindings"></svg>
+    <div class="split"><label for="split">Snowboard</label><input id="split" type="range" min="0" max="100" value="0" aria-label="Split the snowboard into skis"><span>Skis</span></div>
+  </header>
+  <section id="layup"></section>
+  <section id="build" style="padding-top:0"><div class="wrap">
+    <div class="lead"><h2>How each part got made</h2><p>The numbers match the drawing at the top. Open any photo to see it larger and read about it. You can also <a href="https://youtu.be/SKVLrgM6dD4?t=62" target="_blank" rel="noopener">see the skiboard on YouTube</a>.</p></div>
+    <div id="parts"></div>
+  </div></section>
+  <section id="binding" style="padding-top:0"><div class="wrap"></div></section>
+  <section id="tested" style="padding-top:0"><div class="wrap"></div></section>
+  <section id="machining" style="padding-top:0"><div class="wrap"></div></section>
+  <section id="rejects" style="padding-top:0"><div class="wrap"></div></section>
+  <section id="progress" style="padding-top:0"><div class="wrap"></div></section>
+</div>
+<div class="page" id="projects" hidden>
+  <header class="wrap"><div class="top"><h1>Other projects</h1><p>Pick one to see how it was made.</p></div></header>
+  <section><div class="wrap tiles" id="tiles"></div></section>
+</div>
+<div id="projectpages"></div>
+<div class="page" id="resume" hidden>
+  <header class="wrap"><div class="cvtop"><h1>Resume</h1><button type="button" id="getcv">Download PDF</button><p id="cvnote" role="status"></p></div></header>
+  <section style="padding-top:28px"><div class="wrap"><img id="cv" alt="David Ried's resume, one page"></div></section>
+</div>
+  <section id="contact" style="padding-top:0"><div class="wrap">
+    <div id="portrait"></div>
+    <div><h2>About me</h2><div id="about"></div></div>
+    <div><h2>Contact</h2><dl id="links"></dl></div>
+  </div></section>
+</main>
+<footer><img src="images/topsheet.jpg" alt=""><p class="wrap">Artwork from the skiboard's top sheet.</p></footer>
+
+<dialog id="viewer" aria-label="Photo viewer">
+  <div class="view" id="view"></div>
+  <div class="note" aria-live="polite"><p id="when"></p><h2 id="caption"></h2><p id="detail"></p></div>
+  <div class="bar"><button type="button" id="prev">Previous</button><button type="button" id="next">Next</button><button type="button" id="close">Close</button></div>
+</dialog>
+
+<script src="content.js"></script>
+<script src="board.js"></script>
+<script src="site.js"></script>
+<script src="layup.js"></script>
+</body>
+</html>
