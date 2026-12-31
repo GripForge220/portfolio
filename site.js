@@ -7,25 +7,22 @@
   const media = (s, big) => s.video
     ? `<video ${s.at && !big ? `style="object-position:${esc(s.at)}"` : ''} src="images/${esc(s.video)}" poster="images/${esc(s.img)}" muted loop playsinline ${big ? 'controls' + (calm ? '' : ' autoplay') : 'preload="none"'} aria-label="${esc(s.text)}"></video>`
     : `<img src="images/${esc(s.img)}" alt="${esc(s.text)}" ${s.fit ? 'class="fit"' : ''} ${big ? '' : 'loading="lazy"'}>`;
-  const shot = (s, cls = '', above = '') => `<figure class="shot ${cls}">${above}<button type="button" data-shot="${shots.push(s) - 1}" aria-label="Enlarge: ${esc(s.text)}">${media(s)}</button>
-    <figcaption>${s.date ? `<time>${esc(s.date)}</time>` : ''}${s.plain ? '' : esc(s.text)}</figcaption></figure>`;
+  const shot = (s, cls = '') => `<figure class="shot ${cls}"><button type="button" data-shot="${shots.push(s) - 1}" aria-label="Enlarge: ${esc(s.text)}">${media(s)}</button>${s.date ? `<figcaption><time>${esc(s.date)}</time></figcaption>` : ''}</figure>`;
 
   document.querySelectorAll('[data-name]').forEach(n => n.textContent = SITE.name);
   $('headline').textContent = SITE.headline;
   $('intro').textContent = SITE.intro;
 
-  // Photos made with plain() show their date and nothing else
-  const plain = (s, cls = '') => shot({ ...s, plain: true }, 'plain ' + cls);
   $('parts').innerHTML = PARTS.map((p, i) => `<article class="part" id="${esc(p.id)}">
       <div class="about"><h3><span>${i + 1}</span>${esc(p.name)}</h3><p>${esc(p.text)}</p></div>
-      <div class="steps">${p.steps.map(s => plain(s)).join('')}</div>${plain(p.result, 'result')}</article>`).join('');
+      <div class="steps">${p.steps.map(s => shot(s)).join('')}</div>${shot(p.result, 'result')}</article>`).join('');
 
-  const row = (id, d, list, cls, one = shot) => document.querySelector(`#${id} .wrap`).innerHTML = `<div class="lead"><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p></div>
-      <div class="${cls}">${list.map(s => one(s)).join('')}</div>`;
+  const row = (id, d, list, cls) => document.querySelector(`#${id} .wrap`).innerHTML = `<div class="lead"><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p></div>
+      <div class="${cls}">${list.map(s => shot(s)).join('')}</div>`;
   row('binding', BINDING, BINDING.shots, 'row three');
   row('tested', TESTED, TESTED.shots, 'row four');
   row('rejects', REJECTS, REJECTS.shots, 'row four');
-  row('machining', MACHINING, MACHINING.clips, 'row four', plain);
+  row('machining', MACHINING, MACHINING.clips, 'row four');
   row('progress', PROGRESS, PROGRESS.shots, 'row three');
 
   document.querySelector('#machining .row').insertAdjacentHTML('afterend', shot(MACHINING.feature, 'feature'));
@@ -35,7 +32,6 @@
       : `<span class="blank">${esc(p.tile || p.line)}</span>`}<h2>${esc(p.name)}</h2><p>${esc(p.line)}</p></a>`).join('');
 
   const out = (url, text) => `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(text)}</a>`;
-  const big = s => s.value ? `<b>${esc(s.value)}</b>` : '';
   $('projectpages').innerHTML = PROJECTS.map((p, i) => {
     const next = PROJECTS[(i + 1) % PROJECTS.length];
     return `<div class="page project" id="${esc(p.id)}" data-under="projects" hidden>
@@ -46,7 +42,7 @@
         ${p.figures ? `<dl class="figures">${p.figures.map(([n, t]) => `<div><dt>${esc(n)}</dt><dd>${esc(t)}</dd></div>`).join('')}</dl>` : ''}
         ${p.spin ? `<div class="spin"><img src="images/${esc(p.spin[p.spin.length >> 1])}" alt="Render of the ${esc(p.name)}"><label><span>Turn it</span><input type="range" min="0" max="${p.spin.length - 1}" value="${p.spin.length >> 1}" aria-label="Turn the model"></label></div>` : ''}
         <div ${p.side ? 'class="side"' : ''}>${p.main ? shot(p.main, 'main') : ''}
-        ${p.shots ? `<div class="row n${p.shots.length} ${p.grid || ''}">${p.shots.map(s => shot(s, '', big(s))).join('')}</div>` : ''}</div>
+        ${p.shots ? `<div class="row n${p.shots.length} ${p.grid || ''}">${p.shots.map(s => shot(s)).join('')}</div>` : ''}</div>
         ${(p.groups || []).map(g => `<div class="group"><h2>${esc(g.title)}</h2>${g.text ? `<p>${esc(g.text)}</p>` : ''}<div class="row n${g.shots.length > 4 ? 3 : g.shots.length} ${g.grid || ''}">${g.shots.map(s => shot(s)).join('')}</div></div>`).join('')}
         ${!p.cover ? `<a class="blank wide" href="${esc(p.links[0].url)}" target="_blank" rel="noopener">${esc(p.links[0].text)}</a>` : ''}
         <p class="next">Next: <a href="#${esc(next.id)}">${esc(next.name)}</a></p>
@@ -118,9 +114,7 @@
     now = (i + set.length) % set.length;
     const s = shots[set[now]];
     $('view').innerHTML = media(s, true);
-    $('when').textContent = [s.date, s.value].filter(Boolean).join(', ');
-    $('caption').textContent = s.plain ? '' : s.text;
-    $('detail').textContent = s.about || '';
+    $('when').textContent = s.date || '';
   };
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-shot]');
