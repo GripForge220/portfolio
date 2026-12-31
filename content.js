@@ -22,11 +22,12 @@ const SITE = {
 
 /* The layup timelapse. "at" is the minute of the real recording when each layer starts. */
 const LAYUP = {
-  title: "54 minutes, seven layers",
+  title: "54 minutes, six layers",
   text: "The whole layup, filmed from above on September 30, 2025 and sped up about 100 times. Resin starts to set once it's mixed, so every layer had to be cut and ready before the first one went down.",
   video: "layup.mp4", small: "layup-small.mp4", poster: "layup.jpg",
   layers: [
-    { name: "Base", at: 0, img: "layer-base.webp", text: "Black base sheet, coated in resin" },
+    { name: "Base", at: 0, img: "layer-base.webp", text: "Black PTEX sheet, coated in resin" },
+    { name: "VDS rubber", at: 5.4, img: "layer-rubber.webp", text: "Four strips that dampen vibration" },
     { name: "Fiberglass", at: 8.8, img: "layer-glass.webp", text: "Laid dry, then wet out by hand" },
     { name: "Wood core", at: 15.8, img: "layer-core.webp", text: "Skis and center pieces, already shaped" },
     { name: "Fiberglass", at: 21.4, img: "layer-glass2.webp", text: "Sandwiches the core" },
@@ -40,7 +41,7 @@ const LAYUP = {
 const PARTS = [
   {
     id: "board", name: "Board",
-    text: "The core is strips of wood glued side by side. It went between a black base and a printed top sheet with fiberglass, cured under vacuum, then got trimmed. A CNC router cut the lines that turn one board into four parts.",
+    text: "This board is made similar to any other ski or snowboard. It is a composite laminate comprised of 6 layers. Plastic base (PTEX) → VDS rubber (Vibration Dampening) → Fiberglass → Wood core → Fiberglass → Graphic top sheet.",
     steps: [
       { date: "Jul 19, 2025", img: "core.jpg", text: "Gluing up the wood core" },
       { date: "Jul 27, 2025", img: "core-cnc.jpg", video: "core-cnc.mp4", text: "Core outline cut on the CNC router" },
