@@ -36,75 +36,54 @@ const LAYUP = {
   ]
 };
 
-/* The four parts of the splitboard. Each has a few "steps" and one "result" photo. */
+/* The four parts of the splitboard. Each has a few "steps" and one "result" photo.
+   Only the date shows under these photos. "text" is what screen readers say. */
 const PARTS = [
   {
     id: "board", name: "Board",
     text: "The core is strips of wood glued side by side. It went between a black base and a printed top sheet with fiberglass, cured under vacuum, then got trimmed. A CNC router cut the lines that turn one board into four parts.",
     steps: [
-      { date: "Jul 19, 2025", img: "core.jpg", text: "Gluing up the wood core",
-        about: "Light and dark strips glued edge to edge into one wide panel. The strips run the length of the board, and the uneven ends get cut off when the outline is shaped." },
-      { date: "Jul 27, 2025", img: "core-cnc.jpg", video: "core-cnc.mp4", text: "Core outline cut on the CNC router",
-          about: "The glued panel on the router with the skis and center pieces cut into it. The wavy edges are pockets that give the rubber strips more to grip." },
-      { date: "Aug 4, 2025", img: "core-rails.jpg", text: "Black edging set into the core",
-          about: "The wavy channels filled in black. They follow the outline of the board and both split lines, so the wood stays sealed after the board is cut apart." },
-      { date: "Sep 30, 2025", img: "base.jpg", text: "Preparing for the layup",
-        about: "The black base sits in a shallow metal tray. The shaped core, folded fiberglass and rubber strips wait beside it, so nothing has to be cut once the resin is mixed." },
-      { date: "Sep 30, 2025", img: "vacuum.jpg", text: "Curing under vacuum",
-        about: "The finished stack sealed in a purple vacuum bag. The pump pulls the air out, and outside air pressure clamps every layer together while the resin hardens." },
-      { date: "Oct 1, 2025", img: "flash.jpg", text: "Out of the bag, before trimming",
-        about: "One day later, the board is a single solid piece. The ragged white fringe around the edge is extra fiberglass and resin that still has to be trimmed off." }
+      { date: "Jul 19, 2025", img: "core.jpg", text: "Gluing up the wood core" },
+      { date: "Jul 27, 2025", img: "core-cnc.jpg", video: "core-cnc.mp4", text: "Core outline cut on the CNC router" },
+      { date: "Aug 4, 2025", img: "core-rails.jpg", text: "Black edging set into the core" },
+      { date: "Sep 30, 2025", img: "base.jpg", text: "Preparing for the layup" },
+      { date: "Sep 30, 2025", img: "vacuum.jpg", text: "Curing under vacuum" },
+      { date: "Oct 1, 2025", img: "flash.jpg", text: "Out of the bag, before trimming" }
     ],
-    result: { date: "Dec 7, 2025", img: "router.jpg", text: "Cutting the board apart on the CNC router",
-      about: "The finished board clamped to the router table. The two long lines down the middle are the cuts that free the two skis from the center." }
+    result: { date: "Dec 7, 2025", img: "router.jpg", text: "Cutting the board apart on the CNC router" }
   },
   {
     id: "baseplate", name: "Baseplate",
     text: "The plate your boot stands on. It began as a 3D printed truss, was redesigned with an adjustable toe and a center latch, and was then cut from aluminum. Topology optimization decided where the metal goes. The latest version fills its pockets with carbon fiber.",
     steps: [
-      { date: "Jun 12, 2025", img: "plate-print.jpg", text: "First idea, 3D printed",
-        about: "An open truss, printed to check size and shape. Material is left only along the paths that carry load, and the rest is open to save weight." },
-      { date: "Jul 7, 2025", img: "plate-print2.jpg", text: "Redesign with a sliding toe",
-        about: "The second layout, printed in two colors. The black toe piece slides along rows of holes to fit different boots, and a small lever sits in the center." },
-      { date: "Oct 9, 2025", img: "mill-window.jpg", video: "mill-window.mp4", text: "Cutting out a window",
-        about: "The end mill runs around the inside of an opening in the plate. Removing the middle takes out weight and leaves a stiff frame around it." },
-      { date: "Nov 8, 2025", img: "plate-one.jpg", text: "The same design in aluminum",
-        about: "The printed layout, now cut from aluminum. The curved lines across the face are marks left by the cutter as it leveled the surface." }
+      { date: "Jun 12, 2025", img: "plate-print.jpg", text: "First idea, 3D printed" },
+      { date: "Jul 7, 2025", img: "plate-print2.jpg", text: "Redesign with a sliding toe" },
+      { date: "Oct 9, 2025", img: "mill-window.jpg", video: "mill-window.mp4", text: "Cutting out a window" },
+      { date: "Nov 8, 2025", img: "plate-one.jpg", text: "The same design in aluminum" }
     ],
-    result: { date: "Nov 24, 2025", img: "plate-carbon.jpg", text: "Next version, with carbon fiber behind the pockets",
-      about: "A simpler outline with carbon fiber showing through the pockets. The aluminum frame holds the screws, and the carbon closes the openings with very little added weight." }
+    result: { date: "Nov 24, 2025", img: "plate-carbon.jpg", text: "Next version, with carbon fiber behind the pockets" }
   },
   {
     id: "interface", name: "Interface",
     text: "The hardware between binding and board. It bridges both split lines, so it holds the parts together when the board is a snowboard. I ran a stress analysis on the bridge before cutting metal.",
     steps: [
-      { date: "Jun 22, 2025", img: "slot-plate.jpg", text: "Slotted mounting plate",
-        about: "A small plate with three countersunk slots. Slots let the screws slide before they're tightened, so the position can be adjusted." },
-      { date: "Jun 28, 2025", img: "bracket-cad.jpg", text: "Bridge across the split lines",
-        about: "The bridge in CAD. The two long lines are the cuts in the board, and the bracket reaches over both of them to tie the skis to the center section." },
-      { date: "Jul 16, 2025", img: "bracket-fea.jpg", text: "Stress analysis of the bridge",
-        about: "A simulated load on the bridge in Ansys. Blue areas carry little stress, and yellow to red shows where it concentrates, near the two points where the bridge narrows." },
-      { date: "Oct 12, 2025", img: "small-parts.jpg", text: "First small parts in aluminum",
-        about: "A batch of small parts nested on one plate, still on the CNC table and surrounded by chips. Cutting them together saves material and setup time." }
+      { date: "Jun 22, 2025", img: "slot-plate.jpg", text: "Slotted mounting plate" },
+      { date: "Jun 28, 2025", img: "bracket-cad.jpg", text: "Bridge across the split lines" },
+      { date: "Jul 16, 2025", img: "bracket-fea.jpg", text: "Stress analysis of the bridge" },
+      { date: "Oct 12, 2025", img: "small-parts.jpg", text: "First small parts in aluminum" }
     ],
-    result: { date: "Dec 14, 2025", img: "hardware-cut.jpg", text: "A full set of small parts, cut from one plate",
-      about: "Round mounting plates, links and brackets, all cut in one setup. The green is tape on the underside, showing through where the cutter went all the way down." }
+    result: { date: "Dec 14, 2025", img: "hardware-cut.jpg", text: "A full set of small parts, cut from one plate" }
   },
   {
     id: "highback", name: "Highback",
     text: "The carbon fiber shell that supports the back of the boot. I printed a mold, practiced on flat panels and a phone case, then laid carbon over the mold and pulled resin through it under vacuum. A composites analysis checked the layup.",
     steps: [
-      { date: "Jun 12, 2025", img: "highback-cad.jpg", text: "Model of the shell and plate",
-        about: "An early model of the highback standing on the first baseplate, used to work out how the two parts meet at the heel." },
-      { date: "Oct 19, 2025", img: "mold.jpg", text: "3D printed mold",
-        about: "The shape the carbon gets formed over, printed in orange plastic. Any bump on the mold ends up in the finished part, so the surface matters." },
-      { date: "Nov 29, 2025", img: "carbon-laid.jpg", text: "Dry carbon on the mold",
-        about: "Woven carbon fiber draped over the mold with no resin yet. Working dry gives time to smooth out wrinkles and line up the weave." },
-      { date: "Nov 29, 2025", img: "highback-bag.jpg", text: "Under vacuum",
-        about: "The mold and carbon sealed in a bag. Vacuum pulls resin through the fibers, and the green mesh on top helps it spread evenly." }
+      { date: "Jun 12, 2025", img: "highback-cad.jpg", text: "Model of the shell and plate" },
+      { date: "Oct 19, 2025", img: "mold.jpg", text: "3D printed mold" },
+      { date: "Nov 29, 2025", img: "carbon-laid.jpg", text: "Dry carbon on the mold" },
+      { date: "Nov 29, 2025", img: "highback-bag.jpg", text: "Under vacuum" }
     ],
-    result: { date: "Nov 30, 2025", img: "highback.jpg", text: "The shell, fresh off the mold",
-      about: "The cured shell after it came off the mold. It's thin enough to hold in one hand, and the curve gives it most of its stiffness. The edges still need trimming." }
+    result: { date: "Nov 30, 2025", img: "highback.jpg", text: "The shell, fresh off the mold" }
   }
 ];
 

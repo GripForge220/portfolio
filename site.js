@@ -8,15 +8,17 @@
     ? `<video ${s.at && !big ? `style="object-position:${esc(s.at)}"` : ''} src="images/${esc(s.video)}" poster="images/${esc(s.img)}" muted loop playsinline ${big ? 'controls' + (calm ? '' : ' autoplay') : 'preload="none"'} aria-label="${esc(s.text)}"></video>`
     : `<img src="images/${esc(s.img)}" alt="${esc(s.text)}" ${s.fit ? 'class="fit"' : ''} ${big ? '' : 'loading="lazy"'}>`;
   const shot = (s, cls = '', above = '') => `<figure class="shot ${cls}">${above}<button type="button" data-shot="${shots.push(s) - 1}" aria-label="Enlarge: ${esc(s.text)}">${media(s)}</button>
-    <figcaption>${s.date ? `<time>${esc(s.date)}</time>` : ''}${esc(s.text)}</figcaption></figure>`;
+    <figcaption>${s.date ? `<time>${esc(s.date)}</time>` : ''}${s.plain ? '' : esc(s.text)}</figcaption></figure>`;
 
   document.querySelectorAll('[data-name]').forEach(n => n.textContent = SITE.name);
   $('headline').textContent = SITE.headline;
   $('intro').textContent = SITE.intro;
 
+  // These photos show their date and nothing else
+  const plain = (s, cls = '') => shot({ ...s, plain: true }, 'plain ' + cls);
   $('parts').innerHTML = PARTS.map((p, i) => `<article class="part" id="${esc(p.id)}">
       <div class="about"><h3><span>${i + 1}</span>${esc(p.name)}</h3><p>${esc(p.text)}</p></div>
-      <div class="steps">${p.steps.map(s => shot(s)).join('')}</div>${shot(p.result, 'result')}</article>`).join('');
+      <div class="steps">${p.steps.map(s => plain(s)).join('')}</div>${plain(p.result, 'result')}</article>`).join('');
 
   const row = (id, d, list, cls) => document.querySelector(`#${id} .wrap`).innerHTML = `<div class="lead"><h2>${esc(d.title)}</h2><p>${esc(d.text)}</p></div>
       <div class="${cls}">${list.map(s => shot(s)).join('')}</div>`;
@@ -117,7 +119,7 @@
     const s = shots[set[now]];
     $('view').innerHTML = media(s, true);
     $('when').textContent = [s.date, s.value].filter(Boolean).join(', ');
-    $('caption').textContent = s.text;
+    $('caption').textContent = s.plain ? '' : s.text;
     $('detail').textContent = s.about || '';
   };
   document.addEventListener('click', e => {

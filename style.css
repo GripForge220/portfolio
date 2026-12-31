@@ -59,6 +59,7 @@ section{padding-block:clamp(56px,8vw,112px)}
 .result button{aspect-ratio:auto;min-height:320px;position:relative}
 .result button>*{position:absolute;inset:0}
 .result figcaption{font-weight:600}
+.plain figcaption{min-height:0;font-weight:400}
 .result time{font-weight:400}
 @media(max-width:1000px){.part{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.part .about{grid-column:1/-1;position:static;max-width:62ch}}
 @media(max-width:620px){.part{grid-template-columns:minmax(0,1fr)}.result button{aspect-ratio:3/4}.part .about{margin-bottom:4px}}
