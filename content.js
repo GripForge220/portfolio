@@ -48,7 +48,7 @@ const PARTS = [
           about: "The glued panel on the router with the skis and center pieces cut into it. The wavy edges are pockets that give the rubber strips more to grip." },
       { date: "Aug 4, 2025", img: "core-rails.jpg", text: "Black edging set into the core",
           about: "The wavy channels filled in black. They follow the outline of the board and both split lines, so the wood stays sealed after the board is cut apart." },
-      { date: "Sep 30, 2025", img: "base.jpg", text: "Base and core ready for layup",
+      { date: "Sep 30, 2025", img: "base.jpg", text: "Preparing for the layup",
         about: "The black base sits in a shallow metal tray. The shaped core, folded fiberglass and rubber strips wait beside it, so nothing has to be cut once the resin is mixed." },
       { date: "Sep 30, 2025", img: "vacuum.jpg", text: "Curing under vacuum",
         about: "The finished stack sealed in a purple vacuum bag. The pump pulls the air out, and outside air pressure clamps every layer together while the resin hardens." },
