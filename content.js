@@ -75,7 +75,7 @@ const PARTS = [
   },
   {
     id: "highback", name: "Highback",
-    text: "This is the carbon layup of the highback, the part that supports the back of the snowboard boot. I decided to go with a resin infusion process so I could retain as much strength from the carbon fiber as possible, whilst maintaining a very low weight (just 80g for that part).",
+    text: "This is the carbon layup of the highback, the part that supports the back of the snowboard boot. I decided to go with a resin infusion process so I could retain as much strength from the carbon fiber as possible, whilst maintaining a very low weight (just 80g for that part). The molds for this part were 3D printed and then filled with concrete.",
     steps: [
       { date: "Jun 12, 2025", img: "highback-cad.jpg", text: "Model of the shell and plate" },
       { date: "Oct 19, 2025", img: "mold.jpg", text: "3D printed mold" },
@@ -112,7 +112,7 @@ const BINDING = {
 /* Finite element analysis only */
 const TESTED = {
   title: "Validated with FEA",
-  text: "I ran these in Ansys. The first two show stress in the aluminum baseplate, once in snowboard mode and once in ski mode. The other two are the carbon fiber highback: the failure plot, then the fiber direction.",
+  text: "All machined and composite parts were simulated in ANSYS first. I used ANSYS Mechanical for static stress simulation, and for the composite parts I defined the ply layup in ACP (Ansys Composite PrepPost).",
   shots: [
     { date: "Dec 20, 2025", img: "sim-plate.jpg", video: "sim-plate.mp4", text: "Stress in the baseplate, snowboard mode" },
     { date: "Dec 20, 2025", img: "sim-ski.jpg", video: "sim-ski.mp4", text: "Stress in the baseplate, ski mode" },
