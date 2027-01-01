@@ -25,14 +25,19 @@
   const pile = q('.layers3d');
   video.src = 'images/' + (matchMedia('(max-width: 760px)').matches ? LAYUP.small : LAYUP.video);
 
+  // Where we are in the film, and whether it is running. The film itself only plays while
+  // it is on screen. Scroll on to the layers and a clock carries them from the same moment.
+  let at = 0, going = false, touched = calm, filmSeen = false, pileSeen = false, tick = 0, last = 0;
+  const over = () => at >= F[2] - .05;
+
   // Some hosts can't jump around inside a video. If so, load the whole file first.
   video.addEventListener('loadedmetadata', async () => {
     if (video.src.startsWith('blob:') || (video.seekable.length && video.seekable.end(0) > 1)) return;
     try {
-      const blob = await (await fetch(video.src)).blob(), was = video.paused, at = video.currentTime;
+      const blob = await (await fetch(video.src)).blob();
       video.src = URL.createObjectURL(blob);
       video.currentTime = at;
-      if (!was) video.play().catch(() => {});
+      sync();
     } catch {}
   });
 
@@ -47,25 +52,40 @@
     });
     // The vacuum bag goes on last and presses the layers together until the film ends
     const press = Math.min(1, Math.max(0, (t - starts[starts.length - 1] - 1.2) / 1.1));
-    pile.classList.toggle('live', !video.paused && !video.ended);
-    pile.style.setProperty('--gap', video.ended ? 1 : 1 - .86 * press * press * (3 - 2 * press));
+    pile.classList.toggle('live', going);
+    pile.style.setProperty('--gap', over() ? 1 : 1 - .86 * press * press * (3 - 2 * press));
     rows.forEach((r, i) => { r.classList.toggle('on', i <= now); r.classList.toggle('now', i === now); });
   };
-  const label = () => play.textContent = !video.paused ? 'Pause' : video.ended ? 'Replay' : 'Play';
-  const loop = () => { draw(video.currentTime); if (!video.paused) requestAnimationFrame(loop); };
-  let touched = calm;
-  video.addEventListener('play', () => { label(); loop(); });
-  video.addEventListener('pause', label);
-  video.addEventListener('ended', () => { label(); draw(video.currentTime); });
-  video.addEventListener('seeked', () => { if (video.paused) draw(video.currentTime); });
-  play.addEventListener('click', () => { touched = true; video.paused ? video.play().catch(() => {}) : video.pause(); });
-  bar.addEventListener('input', () => { touched = true; video.pause(); video.currentTime = +bar.value; draw(+bar.value); });
+  const frame = now => {
+    tick = 0;
+    if (!going) return;
+    if (!filmSeen) at += Math.min(.1, (now - last) / 1000);
+    else if (!video.paused && !video.seeking) at = video.currentTime;
+    last = now;
+    if (over()) return end();
+    draw(at);
+    if (filmSeen || pileSeen) tick = requestAnimationFrame(frame);
+  };
+  // Bring the film, the button and the clock in line with the state above
+  const sync = () => {
+    play.textContent = going ? 'Pause' : over() ? 'Replay' : 'Play';
+    if (Math.abs(video.currentTime - at) > .15) video.currentTime = at;
+    if (!going || !filmSeen) video.pause();
+    else if (video.paused) video.play().catch(e => { if (e.name === 'NotAllowedError') { going = false; sync(); } });
+    if (going && !tick && (filmSeen || pileSeen)) { last = performance.now(); tick = requestAnimationFrame(frame); }
+  };
+  const run = (on, t = at) => { going = on; at = t; sync(); };
+  const end = () => { run(false, F[2]); draw(at); };
+  video.addEventListener('ended', () => { if (going) end(); });
+  video.addEventListener('pause', () => { if (going && filmSeen && video.paused && !video.ended) run(false); });
+  play.addEventListener('click', () => { touched = true; run(!going, !going && over() ? 0 : at); });
+  bar.addEventListener('input', () => { touched = true; run(false, +bar.value); draw(at); });
   q('#layers').addEventListener('click', e => {
     const b = e.target.closest('[data-go]');
     if (!b) return;
     touched = true;
-    video.currentTime = starts[b.dataset.go] + (calm ? 1 : .02);
-    if (!calm) video.play().catch(() => {});
+    run(calm ? going : true, starts[b.dataset.go] + (calm ? 1 : .02));
+    draw(at);
   });
 
   // Point at a name in the list to pick that layer out of the stack
@@ -76,9 +96,11 @@
 
   // Until it plays, show the finished stack
   sheets.forEach(im => im.style.setProperty('--up', 0));
-  let auto = false;
-  new IntersectionObserver(([e]) => {
-    if (e.isIntersecting && !touched && !video.ended) { auto = true; video.play().catch(() => {}); }
-    else if (!e.isIntersecting && !video.paused) { video.pause(); }
-  }, { threshold: .35 }).observe(q('.film'));
+  new IntersectionObserver(es => {
+    const e = es[es.length - 1];
+    filmSeen = e.isIntersecting;
+    if (e.intersectionRatio >= .35 && !touched && !going && !over()) going = true;
+    sync();
+  }, { threshold: [0, .35] }).observe(q('.film'));
+  new IntersectionObserver(es => { pileSeen = es[es.length - 1].isIntersecting; sync(); }).observe(pile);
 }

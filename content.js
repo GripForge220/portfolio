@@ -42,7 +42,7 @@ const PARTS = [
     id: "board", name: "Board",
     text: "This board is made similar to any other ski or snowboard. It is a composite laminate comprised of 6 layers. Plastic base (PTEX) → VDS rubber (Vibration Dampening) → Fiberglass → Wood core → Fiberglass → Graphic top sheet.",
     steps: [
-      { date: "Jul 19, 2025", img: "core.jpg", text: "Gluing up the wood core" },
+      { date: "Jul 24, 2025", img: "core-shop.jpg", text: "Gluing up the wood core" },
       { date: "Jul 27, 2025", img: "core-cnc.jpg", video: "core-cnc.mp4", text: "Core outline cut on the CNC router" },
       { date: "Aug 4, 2025", img: "core-rails.jpg", text: "Black edging set into the core" },
       { date: "Sep 30, 2025", img: "base.jpg", text: "Preparing for the layup" },
