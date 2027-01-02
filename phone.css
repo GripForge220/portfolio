@@ -1,0 +1,96 @@
+/* The phone version. index.html loads this only on screens up to 700 px wide,
+   so nothing here touches the computer version. */
+.me{display:block;padding:12px 18px 0;font-weight:700;font-size:21px;line-height:1.2}
+nav .wrap{flex-wrap:nowrap;justify-content:space-between;gap:10px;min-height:46px;padding-inline:18px}
+nav b{display:none}
+nav a,nav a:last-child{order:0;padding:10px 0;font-size:clamp(14px,4.1vw,17px);white-space:nowrap}
+html{scroll-padding-top:60px}
+section{padding-block:30px}
+h1{font-size:34px}
+h2{font-size:30px}
+h3{font-size:26px}
+.wrap{padding-inline:18px}
+
+/* front page: headline, drawing, slider, then the text. The slider stays in reach
+   at the bottom of the screen for as long as the drawing is there. */
+#splitboard header{display:flex;flex-direction:column}
+#splitboard .top{display:contents}
+#splitboard h1{padding-top:12px}
+#drawing{margin-top:4px}
+.split{position:sticky;bottom:0;z-index:2;width:auto;max-width:none;margin:0 -18px;padding:2px 18px 10px;gap:14px;background:#fff}
+#intro{order:1;margin-top:18px;font-size:17px}
+
+/* layup: the film, the layers and the name of the current layer fit on one screen */
+#layup{display:flex;flex-direction:column}
+#layup>*{width:100%}
+#layup>.lead{order:1;margin-top:14px}
+#layup .film{margin-top:0}
+#layup .clock{left:18px;bottom:14px}
+.build{display:block;margin-top:4px}
+.layers3d{width:90%;margin-inline:auto}
+#layers{min-height:66px;margin-top:6px}
+#layers li{display:none}
+#layers li:has(.now),#layers:not(:has(.now)) li:first-child{display:block}
+#layers button{padding:0}
+#layers b{font-size:21px}
+
+/* rows of photos become strips to swipe through */
+.part{display:block;padding-top:34px}
+.part .about{margin:0;max-width:none}
+.part h3{margin-bottom:10px}
+.steps,.page .row{--w:68vw;--ar:4/5;display:flex;gap:10px;max-width:none;margin:16px -18px 0;padding-inline:18px;scroll-padding-inline:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.steps::-webkit-scrollbar,.row::-webkit-scrollbar{display:none}
+.steps{--w:64vw;--ar:3/4}
+.page .row.n3,.page .row.bigfirst{--w:74vw;--ar:1}
+.page .row.n2{--w:84vw;--ar:3/2}
+.page .row.film{--w:86vw;--ar:2}
+.page .row.even{--w:80vw;--ar:4/3}
+.page .row.tall{--w:60vw;--ar:4/5}
+.page :is(.steps,.row)>.shot.shot{flex:0 0 var(--w);margin:0;scroll-snap-align:start}
+.page :is(.steps,.row)>.shot.shot>button{flex:none;min-height:0;aspect-ratio:var(--ar);position:relative}
+.page :is(.steps,.row)>.shot.shot>button>*{position:absolute;inset:0}
+.page .row .fit{object-fit:contain}
+/* how far along the strip you are */
+.pos{display:block;position:relative;height:3px;margin-top:12px;background:var(--rule)}
+.pos i{position:absolute;inset-block:0;background:var(--red)}
+.pos.all{display:none}
+/* clips start on their own once they are on screen */
+.shot button.on::after{opacity:0}
+
+/* other projects */
+.go{display:flex;justify-content:center}
+#projects header p{margin-top:0}
+#projects section{padding-top:20px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+.tiles .tile.tile:nth-child(n){grid-column:auto}
+.tiles .tile.tile:nth-child(n) img{aspect-ratio:1;object-position:50% 50%}
+.tiles .tile:nth-child(1) img{object-fit:contain;background:#fff}
+.tile h2{margin-top:10px;font-size:20px;line-height:1.12}
+.tile p{font-size:15px;line-height:1.35}
+.back{padding-top:6px}
+.back a,.more a,.next a,#links a{display:inline-block;padding-block:8px}
+.more{gap:0 22px}
+.project .top p+p{margin-top:10px}
+.project section{padding-top:18px}
+.figures{display:block;margin-bottom:22px}
+.figures div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:14px;align-items:center;padding-block:7px}
+.figures dt{font-size:34px}
+.figures dd{margin:0}
+.main,.spin img{margin-inline:-18px;width:auto}
+.spin img{width:calc(100% + 36px)}
+.main figcaption{padding-inline:18px}
+.project .spin+div>.main{margin-top:26px}
+.group{margin-top:40px}
+.sponsor{margin-top:40px;padding:22px}
+.sponsor a{width:100%;justify-content:center}
+.next{margin-top:28px}
+
+/* a sideways swipe changes the photo and never leaves the page */
+html{overscroll-behavior-x:none}
+dialog{touch-action:manipulation}
+dialog .view{touch-action:pan-y pinch-zoom}
+
+#contact .wrap.wrap{gap:28px}
+#portrait button{aspect-ratio:1}
+#contact dl{margin-top:8px}
+#contact dd{margin-bottom:8px}
